@@ -236,71 +236,92 @@
     '<div class="radar-panel">' + paper('f3', '计算架构的分工与取舍') +
     '<p class="figure-note">定性架构比较。实际选型须按同一工作负载测试吞吐、时延和能效。</p></div></div>';
 
-  /* Page 10: Industry Restructuring & Supply + Direct Intel 8-K (c35) & AMD SU200P (c36) screenshots */
+  /* Page 10: Industry Restructuring & Supply — Interactive Equity Donut + SU200P Spec Explorer */
   const industry = byPage(10);
   industry.title = '从企业重组到器件供给';
   industry.short = '产业布局与量产公告';
   industry.subtitle = '把 2025 年 Altera 控制权变更与 2026 年 AMD 器件量产放在同一产业链中观察。';
-  industry.citation = '已离线内嵌 Intel Form 8-K 原文与 AMD SU200P 中文报道截屏；统一来源见第 20 页。';
+  industry.citation = '已离线内嵌 Intel Form 8-K 原文与 AMD SU200P 中文简介截屏；统一来源见第 20 页。';
   industry.body = '<div class="industry-layout">' +
-    '<section class="evidence-update industry-product has-shot"><div><span>Intel Form 8-K · 2025 年 9 月</span>' +
-    '<h2>Silver Lake × Altera</h2><p class="industry-status">9 月 12 日完成股权交割（约 33 亿美元股权估值）</p></div>' +
-    '<dl class="device-specs"><div><dt>51%</dt><dd>Silver Lake 取得的股权</dd></div><div><dt>49%</dt><dd>Intel 保留的股权</dd></div></dl>' +
+    '<section class="evidence-update industry-product has-shot interactive-card">' +
+    '<div class="card-head-row"><div><span>Intel Form 8-K · 2025 年 9 月</span><h2>Silver Lake × Altera</h2></div>' +
+    '<div class="mini-pills" role="group" aria-label="切换股权方"><button type="button" data-p10-equity="sl" aria-pressed="true">Silver Lake 51%</button><button type="button" data-p10-equity="intel" aria-pressed="false">Intel 49%</button></div></div>' +
+    '<div class="equity-visual"><svg class="equity-donut" viewBox="0 0 120 120" aria-hidden="true">' +
+    '<circle class="donut-bg" cx="60" cy="60" r="44"/>' +
+    '<circle class="donut-seg seg-intel" cx="60" cy="60" r="44" stroke-dasharray="135.5 276.5" stroke-dashoffset="-141"/>' +
+    '<circle class="donut-seg seg-sl active" cx="60" cy="60" r="44" stroke-dasharray="141 276.5" stroke-dashoffset="0"/>' +
+    '<text x="60" y="57" class="donut-val" id="p10-donut-val">51%</text>' +
+    '<text x="60" y="73" class="donut-sub" id="p10-donut-sub">控股方</text></svg>' +
+    '<div class="equity-readout" id="p10-equity-text"><b>Silver Lake 取得 51% 控股权</b><p>2025-09-12 完成交割（约 33 亿美元股权估值），Altera 独立组织器件路线与工具生态。</p></div></div>' +
     paper(35, 'Intel SEC Form 8-K Item 2.01 原文截屏', 'compact original-evidence') + '</section>' +
-    '<section class="evidence-update industry-product has-shot"><div><span>AMD 官方公告 · 2026 年 6 月</span><h2>Spartan UltraScale+ SU200P</h2>' +
-    '<p class="industry-status">公告于 <strong>2026 年 7 月</strong>进入批量生产（16nm FinFET）</p></div>' +
-    '<dl class="device-specs"><div><dt>最高 572 路 I/O</dt><dd>218k 逻辑单元 · 1.0–3.3V</dd></div>' +
-    '<div><dt>PCIe Gen4 ×8</dt><dd>面向服务器管理与交换控制</dd></div></dl>' +
-    paper(36, 'AMD SU200P 中文报道与规格截屏', 'compact original-evidence') + '</section></div>';
+    '<section class="evidence-update industry-product has-shot interactive-card">' +
+    '<div class="card-head-row"><div><span>AMD 官方公告 · 2026 年 6 月</span><h2>Spartan UltraScale+ SU200P</h2></div>' +
+    '<span class="live-chip-badge">16nm · 2026.07 量产</span></div>' +
+    '<div class="spec-explorer"><div class="spec-pills" role="group" aria-label="查看 SU200P 关键规格">' +
+    '<button type="button" data-p10-spec="io" aria-pressed="true">572 路 I/O</button>' +
+    '<button type="button" data-p10-spec="pcie" aria-pressed="false">PCIe Gen4 ×8</button>' +
+    '<button type="button" data-p10-spec="lut" aria-pressed="false">218k 逻辑单元</button>' +
+    '<button type="button" data-p10-spec="sec" aria-pressed="false">PQC 安全</button></div>' +
+    '<div class="spec-meter"><div class="spec-bar-track"><i id="p10-spec-bar" style="width:92%"></i></div>' +
+    '<p id="p10-spec-desc"><b>最高 572 路 1.0–3.3V I/O</b> · 支持 MIPI 3.2 Gb/s，直连服务器板级管理与交换控制信号。</p></div></div>' +
+    paper(36, 'AMD SU200P 官方中文简介截屏', 'compact original-evidence') + '</section></div>';
 
-  /* Page 11: Application Landscape — interactive tabs with direct offline evidence screenshot per tab */
+  /* Page 11: Application Landscape — Interactive Pipeline Pulse + Live Telemetry + Paired Screenshot */
   const scenarios = {
     link: {
       stages: ['网络报文', '协议解析与调度', '端口转发'],
-      constraint: 'IEEE FCCM 2026 · SPAC 根据协议与流量生成交换机数据通路。',
-      advantage: '生成解析、转发与调度逻辑，按端口规模和报文格式调优。',
-      measure: '布线后频率 146/137 MHz · 空载延迟 68.3/109.2 ns', image: 21, imageLabel: 'SPAC 原表 I 截屏',
+      constraint: 'IEEE FCCM 2026 · SPAC 根据协议与流量自动生成交换机数据通路。',
+      advantage: '按端口规模与报文格式定制解析、转发和调度流水线。',
+      measure: '布线后频率 146 / 137 MHz · 空载延迟 68.3 / 109.2 ns',
+      pulseLabel: '512-bit 以太网帧', latencyBadge: '68.3 ns 空载通路', image: 21, imageLabel: 'SPAC 原表 I 截屏',
     },
     packet: {
-      stages: ['突发交易流量', '交换调度与排队', '出端口'],
-      constraint: 'IEEE FCCM 2026 · SPAC 用具有突发性的交易流量轨迹做硬件感知仿真。',
-      advantage: '可按流量分布调整缓存和调度策略。',
-      measure: '吞吐与排队延迟 · 轨迹驱动仿真结果', image: 21, imageLabel: 'SPAC 实验表截屏',
+      stages: ['突发交易流量', '交换调度与排队', '低抖动出端口'],
+      constraint: 'IEEE FCCM 2026 · SPAC 用具有突发性的金融交易流量轨迹做硬件感知仿真。',
+      advantage: '按流量突发分布动态调整片上缓存与调度策略。',
+      measure: '吞吐与排队延迟 · 轨迹驱动硬件仿真结果',
+      pulseLabel: '突发行情报文流', latencyBadge: '硬件感知排队仿真', image: 21, imageLabel: 'SPAC 实验表截屏',
     },
     sensor: {
-      stages: ['传感器图像', 'FPGA 运行 CNN', '主机后处理'],
-      constraint: 'Electronics 2026 · YOLOv5n 的卷积由 FPGA 运行，主机完成后处理。',
-      advantage: '片上复用与双缓冲减少计算等待。',
-      measure: '27.2 FPS · 包含主机后处理的端到端单帧速率', image: 26, imageLabel: 'YOLOv5n 板卡实测图',
+      stages: ['传感器图像帧', 'FPGA 卷积推理', '主机后处理输出'],
+      constraint: 'Electronics 2026 · YOLOv5n 卷积由 FPGA 并行执行，主机完成后处理。',
+      advantage: '双乘加打包 + 乒乓双缓冲，隐藏片外访存等待。',
+      measure: '27.2 FPS · 含主机后处理的端到端单帧速率',
+      pulseLabel: 'RGB 图像帧流', latencyBadge: '36.686 ms / 帧 (27.2 FPS)', image: 26, imageLabel: 'YOLOv5n 板卡实测图',
     },
     proto: {
       stages: ['待验证 RTL', 'HAPS-200 原型', '软件与接口联调'],
       constraint: '新思科技 2026 · 推出软件定义硬件辅助验证与 HAPS-200 原型平台。',
-      advantage: '投片前在可运行硬件上启动软件，检查 IP 与接口。',
-      measure: '软件启动 · 调试可见性 · 验证覆盖', image: 37, imageLabel: '新思科技中文公告截屏',
+      advantage: '投片前在可运行硬件上提前启动软件，检查 IP 与多裸片接口。',
+      measure: '软件启动速度 · 调试可见性 · 覆盖率提升',
+      pulseLabel: '待测芯片比特流', latencyBadge: '投片前全系统联调', image: 37, imageLabel: '新思科技中文公告截屏',
     },
   };
 
   function scenarioMarkup(key) {
     const scene = scenarios[key];
-    const phases = ['输入', 'FPGA 处理', '后续环节'];
+    const phases = ['输入', 'FPGA 硬件处理', '系统输出'];
     return '<div class="scenario-body-grid"><div class="scenario-main-col">' +
-      '<p class="lab-thesis">' + scene.constraint + '</p><div class="animated-stages">' +
-      '<div class="flow-signal" aria-hidden="true"></div>' +
+      '<div class="scenario-top-row"><p class="lab-thesis">' + scene.constraint + '</p>' +
+      '<button type="button" class="pulse-trigger" data-trigger-pulse="scenario">▶ 发射数据流</button></div>' +
+      '<div class="animated-stages live-pipeline">' +
+      '<div class="flow-signal active-stream" aria-hidden="true"></div>' +
       scene.stages.map((name, i) => '<div class="flow-stage" style="--step:' + i + '"><small>' +
         phases[i] + '</small><strong>' + name + '</strong></div>').join('') +
-      '</div><div class="scenario-outcome"><div><span>可配置性的作用</span><b>' + scene.advantage +
+      '</div>' +
+      '<div class="pipeline-telemetry"><span>载荷：<b>' + scene.pulseLabel + '</b></span><span>实测口径：<b>' + scene.latencyBadge + '</b></span></div>' +
+      '<div class="scenario-outcome"><div><span>可配置性的作用</span><b>' + scene.advantage +
       '</b></div><div><span>验证指标</span><b>' + scene.measure + '</b></div></div></div>' +
       '<div class="scenario-shot-col">' + paper(scene.image, scene.imageLabel + ' · 点击放大', 'compact original-evidence') + '</div></div>';
   }
 
   byPage(11).subtitle = '从通信、金融网络、工业感知和芯片设计看可配置硬件如何回应不同系统约束。';
   byPage(11).body = '<div class="scenario-slide">' +
-    panel('数据通路与离线图证', 'scenario', [['link','通信'],['packet','金融网络'],['sensor','工业感知'],['proto','芯片原型']], scenarioMarkup('link'), 'scenario-lab') +
+    panel('交互式数据通路与离线图证', 'scenario', [['link','通信'],['packet','金融网络'],['sensor','工业感知'],['proto','芯片原型']], scenarioMarkup('link'), 'scenario-lab') +
     '</div>';
   byPage(11).citation = '各应用场景均已内嵌离线论文原图或官方中文公告截屏；统一来源见第 20 页。';
 
-  /* Page 12: 2026 System Benchmarks (FENIX + OmpSs@FPGA) — clean paper evidence, zero raw link dump */
+  /* Page 12: 2026 System Benchmarks (FENIX Path Simulator + OmpSs@FPGA Node Scaling Slider) */
   const cases = byPage(12);
   cases.en = 'SYSTEM BENCHMARKS';
   cases.title = '2026 年实测：网络推理与 FPGA 集群';
@@ -310,43 +331,68 @@
 
   const fenix = '<div class="case-content fenix-case selected" data-case="fenix">' +
     '<div class="fenix-top">' + paper(22, '论文原图 2 · FENIX 原型架构', 'original-evidence') +
-    '<aside class="fenix-metrics" aria-label="原型评估指标"><div><strong>1.2 / 2.3 <small>µs</small></strong>' +
-    '<h3>推理微基准</h3><p>§7.5 正文 / 图 11 推理柱</p></div><div><strong>0.912</strong>' +
-    '<h3>流级 RNN Macro-F1</h3><p>ISCXVPN2016 加密流量分类，表 2</p></div></aside></div>' +
+    '<aside class="fenix-metrics" aria-label="原型评估指标">' +
+    '<div class="fenix-sim-card"><div class="sim-head"><span>交互演示 · 报文路径</span>' +
+    '<div class="mini-pills"><button type="button" data-fenix-path="fast" aria-pressed="false">普通直通</button><button type="button" data-fenix-path="infer" aria-pressed="true">流特征推理</button></div></div>' +
+    '<div class="fenix-path-viz is-infer" id="fenix-path-viz">' +
+    '<span class="pnode">入口报文</span><i>→</i><span class="pnode sw">Tofino 2 交换</span><i>→</i><span class="pnode fpga" id="fenix-target-node">ZU19EG 推理</span></div>' +
+    '<p class="sim-note" id="fenix-sim-note">可疑流特征分流至 FPGA：§7.5 正文 <b>1.2 µs</b> / 图 11 推理柱 <b>2.3 µs</b>。</p></div>' +
+    '<div class="fenix-kpi-row"><div><strong>1.2 / 2.3 <small>µs</small></strong><h3>推理微基准</h3><p>§7.5 正文 / 图 11</p></div>' +
+    '<div><strong>0.912</strong><h3>RNN Macro-F1</h3><p>ISCXVPN2016 表 2</p></div></div></aside></div>' +
     '<div class="fenix-foot"><p>交换芯片转发报文并筛选流特征，FPGA 执行推理。推理耗时只覆盖模型执行环节。</p>' +
     '<div class="paper-actions"><button type="button" class="evidence-link" data-image="24">放大原图 11 ↗</button>' +
     '<button type="button" class="evidence-link" data-image="23">放大原表 2 ↗</button></div></div>' +
     '<p class="pdf-case-summary"><b>OmpSs@FPGA · ACM TRETS 2026</b> Cholesky 分解，32 节点，IMP 相对 OMPIF 提速 1.85×（图 11(e)）。</p></div>';
   const ompss = '<div class="case-content fenix-case" data-case="ompss">' +
     '<div class="fenix-top">' + paper(25, '论文原图 11 · (e) 为 Cholesky 分解', 'original-evidence') +
-    '<aside class="fenix-metrics" aria-label="集群基准指标"><div><strong>1.85×</strong><h3>相对 OMPIF 的提速</h3><p>IMP，32 节点，论文图 11(e)</p></div>' +
-    '<div><strong>82%</strong><h3>并行效率</h3><p>32 节点 · Cholesky 分解</p></div></aside></div>' +
+    '<aside class="fenix-metrics" aria-label="集群基准指标">' +
+    '<div class="fenix-sim-card"><div class="sim-head"><span>交互演示 · 节点扩展（Cholesky）</span>' +
+    '<div class="mini-pills"><button type="button" data-ompss-nodes="8" aria-pressed="false">8 节点</button><button type="button" data-ompss-nodes="16" aria-pressed="false">16 节点</button><button type="button" data-ompss-nodes="32" aria-pressed="true">32 节点</button></div></div>' +
+    '<div class="scale-bars">' +
+    '<div class="sbar-row"><span>IMP 隐式</span><div class="sbar-track"><i id="ompss-bar-imp" style="width:92%"></i></div><b id="ompss-val-imp">1.85×</b></div>' +
+    '<div class="sbar-row"><span>OMPIF 显式</span><div class="sbar-track"><i class="muted-bar" id="ompss-bar-omp" style="width:50%"></i></div><b id="ompss-val-omp">1.00×</b></div></div>' +
+    '<p class="sim-note" id="ompss-sim-note">32 节点下 IMP 去除全局同步点，相对 OMPIF 提速 <b>1.85×</b>，并行效率 <b>82%</b>（图 11(e)）。</p></div>' +
+    '<div class="fenix-kpi-row"><div><strong>1.85×</strong><h3>32 节点提速</h3><p>IMP vs OMPIF</p></div>' +
+    '<div><strong>82%</strong><h3>并行效率</h3><p>Cholesky 分解</p></div></div></aside></div>' +
     '<div class="fenix-foot"><p>IMP 按依赖传送数据并去除全局同步点。指标对应相同框架、负载与节点数。</p>' +
     '<span class="inline-tag">离线原文与原图已内嵌</span></div></div>';
   cases.body = '<div class="case-tabs"><button type="button" class="selected" data-case-target="fenix">' +
     'FENIX <small>交换机原型 · USENIX NSDI 2026</small></button>' +
     '<button type="button" data-case-target="ompss">OmpSs@FPGA <small>FPGA 集群 · ACM TRETS 2026</small></button></div>' + fenix + ompss;
 
-  /* Page 13: Challenge 1 (2026 Energy & Memory Boundary) */
+  /* Page 13: Challenge 1 (2026 Energy & Memory Boundary) — Tight Layout + Table 5 Breakdown Strip */
   const energy = byPage(13);
   energy.en = '2026 CHALLENGE · POWER & MEMORY';
   energy.title = '算力、带宽与能耗，要在同一系统中核对';
   energy.short = '挑战一 · 数据搬运与能耗（2026）';
-  energy.subtitle = '用 2026 年视觉原型的实测数字，区分端到端性能、片上计算和功率估算。';
+  energy.subtitle = '用 2026 年视觉原型的实测数字，交互式切换系统统计边界，看清性能与功耗口径差异。';
   energy.citation = '2026 年挑战案例：Electronics 2026 论文原图 11 与原表 5 已离线内嵌；统一来源见第 20 页。';
-  energy.body = '<div class="industry-layout"><section class="evidence-update industry-product"><span>2026 视觉检测原型 · YOLOv5n</span>' +
-    '<h2>实际系统的单帧测量</h2><p class="industry-status">200 MHz FPGA + 主机协作</p><dl class="device-specs">' +
-    '<div><dt>27.2 FPS</dt><dd>按实测端到端单帧耗时折算，含主机后处理</dd></div>' +
-    '<div><dt>8.536 W</dt><dd>Vivado 估算的片上功耗</dd></div></dl><p>片外搬运权重与主机后处理均影响整机表现，报告速率时须同时界定功耗边界。</p>' +
-    '<span class="inline-tag">右侧已内嵌论文原图 11 与表 5</span></section><div class="energy-evidence">' +
+  energy.body = '<div class="industry-layout p13-tight"><section class="evidence-update industry-product interactive-card boundary-lab">' +
+    '<div class="card-head-row"><div><span>2026 视觉检测原型 · YOLOv5n</span><h2>系统边界交互核对</h2></div>' +
+    '<span class="live-chip-badge">200 MHz FPGA + 主机</span></div>' +
+    '<div class="mini-pills boundary-tabs" role="group" aria-label="切换系统边界">' +
+    '<button type="button" data-p13-scope="chip" aria-pressed="false">① 仅看片上 FPGA</button>' +
+    '<button type="button" data-p13-scope="e2e" aria-pressed="true">② 含主机端到端</button>' +
+    '<button type="button" data-p13-scope="full" aria-pressed="false">③ 整机能效警示</button></div>' +
+    '<div class="boundary-visual">' +
+    '<div class="seg-bar-label"><span>单帧时间与功耗边界分解</span><b id="p13-headline">36.686 ms (27.2 FPS)</b></div>' +
+    '<div class="segmented-bar" id="p13-seg-bar">' +
+    '<span class="seg-fpga" style="width:67.1%">FPGA 推理 · 67.1%</span>' +
+    '<span class="seg-host" style="width:32.9%">主机 NMS · 32.9%</span></div>' +
+    '<dl class="device-specs boundary-kpis">' +
+    '<div><dt id="p13-kpi-a">27.2 FPS</dt><dd id="p13-kpi-ad">端到端单帧折算（含主机后处理）</dd></div>' +
+    '<div><dt id="p13-kpi-b">8.536 W</dt><dd id="p13-kpi-bd">Vivado 估算的片上功耗</dd></div></dl>' +
+    '<div class="t5-strip"><div><span>FPGA 推理</span><b>24.617 ms</b></div><div><span>主机后处理</span><b>12.069 ms</b></div><div><span>端到端总计</span><b>36.686 ms</b></div></div>' +
+    '<p class="boundary-note" id="p13-note">两项指标边界不同：27.2 FPS 含主机耗时，8.536 W 仅估算 FPGA 片上，不含主机与板卡外存功耗。</p></div>' +
+    '</section><div class="energy-evidence">' +
     paper(26, '论文原图 11 · 板卡检测实验', 'original-evidence') +
     paper(27, '论文原表 5 · FPGA 与主机分段耗时', 'original-evidence') + '</div></div>';
 
-  /* Page 14: Challenge 2 (2025 VTR 9 CAD & Timing Closure) + Direct VTR 9 routing visual (c40) */
+  /* Page 14: Challenge 2 (2025 VTR 9 CAD & Timing Closure) — Tight Layout + Quick Presets + Live Routing Grid */
   const cad = byPage(14);
   cad.en = '2025 CHALLENGE · FPGA CAD & TIMING';
   cad.short = '挑战二 · EDA 与时序收敛（2025）';
-  cad.subtitle = '用时序裕量判断目标频率能否满足，并对照 2025 年 VTR 9 开源布局布线流程。';
+  cad.subtitle = '拖动时钟周期并切换布线拥塞状态，直观观察布线绕行如何把时序裕量拖成违例。';
   cad.citation = '2025 年挑战案例：VTR 9（ACM TRETS 2025）布局布线可视化已离线内嵌；统一来源见第 20 页。';
 
   const logicDelay = 2.4;
@@ -354,11 +400,29 @@
   const maxPeriod = 6.5;
 
   function timingMarkup() {
-    return '<label class="timing-control"><span>时钟周期</span><input type="range" min="3.5" max="' + maxPeriod +
+    return '<div class="timing-interactive-grid"><div class="timing-controls-col">' +
+      '<label class="timing-control"><span>目标周期</span><input type="range" min="3.5" max="' + maxPeriod +
       '" value="5" step="0.1" data-timing-period aria-label="时钟周期，纳秒"><output data-timing-period-value>5.0 ns</output></label>' +
       '<div class="timing-diagram"><div class="timing-track"><span class="logic-delay" style="width:' +
       logicDelay / maxPeriod * 100 + '%">逻辑 ' + logicDelay.toFixed(1) + '</span><span class="route-delay"></span>' +
-      '<i class="timing-deadline" aria-hidden="true"></i></div><div class="timing-status"><span>裕量</span><output data-timing-slack></output></div></div>';
+      '<i class="timing-deadline" aria-hidden="true"></i></div>' +
+      '<div class="timing-status"><span>建立裕量</span><output data-timing-slack></output><small class="fmax-pill" data-timing-fmax>PASS · 200 MHz</small></div></div>' +
+      '<div class="timing-presets"><span class="preset-label">一键演示场景：</span>' +
+      '<button type="button" data-timing-preset="5.0:compact">5.0 ns 稳过</button>' +
+      '<button type="button" data-timing-preset="4.5:detour">4.5 ns 绕行违例</button>' +
+      '<button type="button" data-timing-preset="3.8:compact">3.8 ns 临界提频</button></div></div>' +
+      '<div class="mini-route-grid" data-route-viz="compact" aria-label="简化布线拥塞示意">' +
+      '<svg viewBox="0 0 180 110" aria-hidden="true">' +
+      '<g class="grid-luts">' +
+      '<rect x="14" y="14" width="22" height="22" rx="3" class="lut-src"/><rect x="54" y="14" width="22" height="22" rx="3"/>' +
+      '<rect x="94" y="14" width="22" height="22" rx="3"/><rect x="134" y="14" width="22" height="22" rx="3"/>' +
+      '<rect x="14" y="46" width="22" height="22" rx="3"/><rect x="54" y="46" width="22" height="22" rx="3" class="lut-busy"/>' +
+      '<rect x="94" y="46" width="22" height="22" rx="3" class="lut-busy"/><rect x="134" y="46" width="22" height="22" rx="3" class="lut-dst"/>' +
+      '<rect x="14" y="78" width="22" height="22" rx="3"/><rect x="54" y="78" width="22" height="22" rx="3"/>' +
+      '<rect x="94" y="78" width="22" height="22" rx="3"/><rect x="134" y="78" width="22" height="22" rx="3"/></g>' +
+      '<path class="route-path compact-path" d="M36 25 H124 V57 H134"/>' +
+      '<path class="route-path detour-path" d="M25 36 V103 H166 V57 H156"/>' +
+      '</svg><span class="route-caption" data-route-caption>紧凑布线 · 1.2 ns</span></div></div>';
   }
 
   cad.body = '<div class="cad-vtr-layout"><div class="cad-left-col">' +
@@ -367,36 +431,43 @@
     '<div class="flow-column"><span class="flow-en">02 / PLACE</span><h3>时序布局</h3><p>跨区域连接代价</p></div>' +
     '<div class="flow-column"><span class="flow-en">03 / ROUTE</span><h3>拥塞布线</h3><p>线长与延迟耦合</p></div>' +
     '<div class="flow-column"><span class="flow-en">04 / SIGN-OFF</span><h3>时序收敛</h3><p>建立/保持检查</p></div></div>' +
-    panel('建立时序 · 简化模型', 'timing', [['compact','紧凑布线'],['detour','绕行布线']], timingMarkup(), 'timing-lab') +
-    '<p class="fine">示例假设（ns）：裕量 = 时钟周期 − 逻辑延迟 − 布线延迟。</p></div>' +
+    panel('建立时序与拥塞 · 交互实验', 'timing', [['compact','紧凑布线'],['detour','绕行布线']], timingMarkup(), 'timing-lab') +
+    '<p class="fine">示例假设（ns）：裕量 = 时钟周期 − 逻辑延迟 − 布线延迟。拖动滑块至 4.5 ns 切换绕行布线即可触发违例。</p></div>' +
     '<div class="cad-right-col">' +
     paper(40, 'VTR 9 / VPR · 开源布局布线与通道拥塞原图（点击放大）', 'original-evidence') +
     '</div></div>';
 
-  /* Page 15: Challenge 3 (2026 China High-End & Supply Chain) + Direct Fudan Micro 2026 H1 Report screenshot (c28) */
+  /* Page 15: Challenge 3 (2026 China High-End & Supply Chain) — Interactive 4-Stage Bottleneck Inspector */
   const supply = byPage(15);
   supply.en = '2026 CHALLENGE · SYSTEM-LEVEL BREAKTHROUGH';
   supply.short = '挑战三 · 中国高端化（2026）';
-  supply.subtitle = '高端器件进入实际系统，要依次解决设计、制造封测、工具和应用验证。';
+  supply.subtitle = '点击下方四个产业链环节，逐一核对高端 FPGA 从流片验证走向规模应用必须跨越的工程门槛。';
   supply.citation = '2026 年挑战案例：复旦微电 2026 年半年报第 15–16 页原文已离线内嵌；统一来源见第 20 页。';
-  const riskChainStart = supply.body.indexOf('<div class="risk-chain">');
-  const riskChainMarkup = supply.body.slice(riskChainStart);
   supply.body = '<div class="supply-top-grid">' +
     '<section class="evidence-update domestic-update-card"><span>复旦微电 · 2026 年半年度报告（第 15–16 页）</span>' +
     '<h2>两款 RFSoC 完成流片与可靠性验证</h2>' +
-    '<p>68DR、52DR 已完成流片、测试与可靠性验证，后续推进通信客户导入；同步探索 Fathom L4 Agent 开发平台以降低工具门槛。</p></section>' +
+    '<p>68DR、52DR 已完成流片、测试与可靠性验证，后续推进通信客户导入；同步推出 Fathom L4 Agent 平台降低工具门槛。</p></section>' +
     paper(28, '2026 半年报原文截屏 · 点击放大', 'compact original-evidence') +
-    '</div>' + riskChainMarkup;
+    '</div>' +
+    '<div class="risk-chain interactive-chain" role="group" aria-label="点击查看各环节工程门槛">' +
+    '<button type="button" class="risk-node active" data-p15-stage="design" aria-pressed="true"><span>01 · DESIGN</span><h3>架构与高速 IP</h3><p>高速 SerDes、时钟网络与大容量片上存储的可靠集成</p></button>' +
+    '<button type="button" class="risk-node" data-p15-stage="fab" aria-pressed="false"><span>02 · MANUFACTURING</span><h3>制造与先进封装</h3><p>先进节点获取、良率爬坡、高带宽互连与可靠性测试</p></button>' +
+    '<button type="button" class="risk-node" data-p15-stage="eda" aria-pressed="false"><span>03 · SOFTWARE</span><h3>EDA 与 IP 生态</h3><p>超大规模设计时序收敛、可迁移 IP 库与工具稳定性</p></button>' +
+    '<button type="button" class="risk-node" data-p15-stage="app" aria-pressed="false"><span>04 · APPLICATION</span><h3>场景与工程反馈</h3><p>真实通信/算力负载长期验证，形成客户侧闭环迭代</p></button>' +
+    '</div>' +
+    '<div class="stage-gate-bar" id="p15-gate-bar"><span class="gate-badge" id="p15-gate-tag">关键验收 · 架构与高速 IP</span>' +
+    '<p id="p15-gate-text">重点核对：可用逻辑/BSRAM 密度、28G/56G 高速收发器眼图稳定性，以及硬核 IP 在满载下的温升与时序。</p></div>';
 
-  /* Page 16: Trend 1 (2026 Heterogeneous Platforms & NoC) + Direct Agilex 27 screenshot (c32) */
+  /* Page 16: Trend 1 (2026 Heterogeneous Platforms & NoC) — Interactive Multi-Engine + Animated NoC Traffic */
   const adaptive = byPage(16);
   adaptive.en = '2026 OUTLOOK · ADAPTIVE COMPUTE PLATFORMS';
   adaptive.short = '展望一 · 异构与片上网络（2026）';
-  adaptive.subtitle = '将控制、密集算术与定制流式处理映射到不同引擎，再用 NoC 组织数据传输。';
+  adaptive.subtitle = '点击下方工作负载，实时观察标量核、AI 引擎与可编程逻辑如何通过硬核 NoC 协同流转数据。';
   const accelerator = {
-    control: {name:'标量引擎', task:'系统控制、配置与任务调度', target:'scalar'},
-    compute: {name:'智能引擎', task:'密集向量运算与矩阵乘加', target:'adaptive-ai'},
-    stream: {name:'自适应引擎', task:'可定制的数据通路与协议适配', target:'fabric'},
+    control: {name:'标量引擎（ARM PS）', task:'负责系统启动、任务调度、协议栈与异常处理', targets:['scalar']},
+    compute: {name:'智能引擎（AI Engine）', task:'承接密集向量/矩阵乘加，提供高密度算力阵列', targets:['adaptive-ai']},
+    stream: {name:'自适应引擎（PL + DSP）', task:'定制低时延数据通路、接口桥接与非标准算子', targets:['fabric']},
+    all: {name:'全片异构协同（NoC 并发）', task:'三类引擎并行运转，硬核 NoC 独立承载跨区高带宽数据搬运', targets:['scalar','adaptive-ai','fabric']},
   };
   function engineMarkup(key) {
     const engine = accelerator[key];
@@ -407,26 +478,33 @@
     .replace('<div class="engine"><h3>标量引擎', '<div class="engine" data-engine-target="scalar"><h3>标量引擎')
     .replace('<div class="engine"><h3>自适应引擎', '<div class="engine" data-engine-target="fabric"><h3>自适应引擎')
     .replace('<div class="engine wide">', '<div class="engine wide" data-engine-target="adaptive-ai">')
-    .replace('VERSAL / ADAPTIVE SOC · 架构示意', 'VERSAL AI EDGE GEN 2 · 架构示意')
+    .replace('VERSAL / ADAPTIVE SOC · 架构示意', 'VERSAL AI EDGE GEN 2 · 实时片上分工')
+    .replace('<div class="noc-bus">HARD NETWORK-ON-CHIP</div>', '<div class="noc-bus live-noc"><span>HARD NETWORK-ON-CHIP · 片上数据总线</span><i class="noc-packet"></i></div>')
     .replace('<button class="evidence-link" data-image="f6">未来演化技术全景 ↗</button>',
-      panel('任务映射 · 架构示意', 'engine', [['control','系统控制'], ['compute','密集运算'], ['stream','流式处理']], engineMarkup('control'), 'engine-lab'))
+      panel('任务映射 · 交互演示', 'engine', [['control','系统控制'], ['compute','密集运算'], ['stream','流式处理'], ['all','全片协同']], engineMarkup('control'), 'engine-lab'))
     .replace(/<div class="trend-text stack">[\s\S]*?(?=<div class="lab-panel engine-lab")/,
       '<div class="trend-text stack"><div class="adaptive-intro"><h2>2026 · Versal AI Edge Gen 2</h2>' +
-      '<p>处理系统、AI Engine 与可编程逻辑通过 NoC 协同。点击下方按钮观察分工。</p></div>' +
+      '<p>处理系统、AI Engine 与可编程逻辑通过 NoC 协同。点击下方按钮点亮对应模块。</p></div>' +
       '<section class="evidence-update route-update has-side-shot"><div><span>Altera · 2026 年 10 月</span><h2>Agilex 27 · HyperFlow</h2>' +
       '<p>分布式片上数据网络，预计 2027 年下半年提供工程样片。</p></div>' +
       paper(32, 'Agilex 27 报道截屏', 'compact original-evidence') + '</section>');
 
-  /* Page 17: Trend 2 (2025-2026 Chiplets & eFPGA) + Direct UCIe 3.0 (c38), AMD UCIe (c31), HeiChips (c39) screenshots */
+  /* Page 17: Trend 2 (2025-2026 Chiplets & eFPGA) — Interactive UCIe Generation Speed Switcher */
   const packaging = byPage(17);
   packaging.en = '2025–2026 OUTLOOK · CHIPLETS & EFPGA';
   packaging.short = '展望二 · 芯粒与 eFPGA（2025–2026）';
-  packaging.subtitle = '封装级互连让不同裸片协作，嵌入式 FPGA 则把可编程逻辑集成进一颗芯片。';
+  packaging.subtitle = '切换 UCIe 规范代际观察同封装跨裸片速率演进，右侧对照 HeiChips 2025 真实流片版图。';
   packaging.citation = '2025–2026 年趋势案例：UCIe 3.0 规范、AMD Versal RF 公告与 HeiChips 版图均已离线内嵌；链接见第 20 页。';
-  packaging.body = '<div class="two-column"><div class="packaging-left"><div class="packaging">' +
-    '<div class="pack-diagram-label">两颗裸片 · 同封装互连<br><span class="muted">拟支持 UCIe 1.1 的 Versal RF 场景</span></div>' +
-    '<div class="interposer chiplet-row"><span>Versal RF<br>可编程逻辑</span><b>UCIe</b><span>专用芯粒</span></div>' +
-    '<p class="pack-label">原理示意 · UCIe 3.0 已支持 48/64 GT/s，AMD 2026 公告对应 UCIe 1.1</p></div>' +
+  packaging.body = '<div class="two-column"><div class="packaging-left"><div class="packaging ucie-interactive">' +
+    '<div class="ucie-top-bar"><div class="pack-diagram-label">两颗裸片 · 同封装互连<br><span class="muted" id="p17-ucie-sub">AMD 2026 Versal RF 公告采用 UCIe 1.1</span></div>' +
+    '<div class="mini-pills" role="group" aria-label="切换 UCIe 规范代际">' +
+    '<button type="button" data-p17-ucie="1.1" aria-pressed="true">UCIe 1.1</button>' +
+    '<button type="button" data-p17-ucie="2.0" aria-pressed="false">UCIe 2.0</button>' +
+    '<button type="button" data-p17-ucie="3.0" aria-pressed="false">UCIe 3.0</button></div></div>' +
+    '<div class="interposer chiplet-row ucie-speed-1" id="p17-chiplet-row"><span>Versal RF<br>可编程逻辑</span>' +
+    '<div class="ucie-bridge"><b id="p17-ucie-rate">16–32 GT/s</b><div class="ucie-lanes"><i></i><i></i><i></i></div></div>' +
+    '<span>同封装<br>专用芯粒</span></div>' +
+    '<p class="pack-label" id="p17-ucie-note">2026.08 AMD 公布部分 Versal RF 支持 UCIe 1.1，连接同封装专用加速器芯粒。</p></div>' +
     '<div class="shot-strip two">' +
     paper(38, 'UCIe 3.0 官方规范截屏', 'compact original-evidence') +
     paper(31, 'AMD Versal RF UCIe 公告', 'compact original-evidence') +
@@ -435,29 +513,37 @@
     '<p>HeiChips 2025 流片项目在 IHP 130nm 芯片中央集成 FABulous eFPGA（288 LUT4 + 4 KiB SRAM），用 Yosys/nextpnr 配置用户模块互连。</p></section>' +
     paper(39, 'HeiChips 2025 · FABulous eFPGA 实际流片版图（点击放大）', 'original-evidence') + '</div></div>';
 
-  /* Page 18: Trend 3 (2025-2026 Open Tools & Multi-Node Cluster) + Direct OmpSs@FPGA (c25) & VTR 9 (c40) */
+  /* Page 18: Trend 3 (2025-2026 Open Tools & Multi-Node Cluster) — Playable VTR 9 Flow Runner + Bottleneck Matrix */
   const openTools = byPage(18);
   openTools.en = '2025–2026 OUTLOOK · OPEN EDA & CLUSTERS';
   openTools.short = '展望三 · 开放工具与集群（2025–2026）';
-  openTools.subtitle = '2025 年的 VTR 9 用于探索与评估 FPGA 架构，2026 年的 OmpSs@FPGA 把工具问题延伸到多板集群。';
+  openTools.subtitle = '点击运行 2025 VTR 9 开源编译流，并对照 2026 OmpSs@FPGA 多节点集群验证条件。';
   openTools.citation = '2025–2026 年趋势案例：VTR 9 与 OmpSs@FPGA 论文原图已离线内嵌；统一来源见第 20 页。';
   const future = {
-    hetero: {route:'异构与 NoC（2026）', problem:'计算组织与片上数据搬运', validation:'用目标负载检查映射效率与互连拥塞。', page:16},
-    chiplet: {route:'芯粒与 eFPGA（2025–2026）', problem:'封装内集成与逻辑复用', validation:'检查跨芯粒带宽、功耗、封装和验证成本。', page:17},
-    open: {route:'开放 EDA（2025–2026）', problem:'工具与器件适配', validation:'核对目标器件、比特流支持范围及收敛结果。', page:14},
+    hetero: {route:'异构与 NoC（2026）', problem:'计算组织与片上数据搬运', validation:'用目标负载检查映射效率与互连拥塞。', page:16, scores:[92, 60, 55]},
+    chiplet: {route:'芯粒与 eFPGA（2025–2026）', problem:'封装内集成与逻辑复用', validation:'检查跨芯粒带宽、功耗、封装和验证成本。', page:17, scores:[68, 95, 58]},
+    open: {route:'开放 EDA（2025–2026）', problem:'工具与器件适配', validation:'核对目标器件、比特流支持范围及收敛结果。', page:14, scores:[54, 62, 94]},
   };
 
   function futureMarkup(key) {
     const route = future[key];
     return '<div class="future-result"><div><span>技术路线</span><strong>' + route.route +
       '</strong></div><div><span>对应瓶颈</span><strong>' + route.problem + '</strong></div>' +
+      '<div class="future-gauges">' +
+      '<div><small>片上搬运</small><div class="gtrack"><i style="width:' + route.scores[0] + '%"></i></div></div>' +
+      '<div><small>封装集成</small><div class="gtrack"><i style="width:' + route.scores[1] + '%"></i></div></div>' +
+      '<div><small>工具开放</small><div class="gtrack"><i style="width:' + route.scores[2] + '%"></i></div></div></div>' +
       '<div class="future-verification"><span>验证条件</span><p>' + route.validation +
       '</p><button class="evidence-link" data-page="' + route.page + '">回看第 ' + route.page + ' 页 ↗</button></div></div>';
   }
 
-  openTools.body = '<div class="two-column tools-layout"><div class="stack"><div><h2>2025 · VTR 9 架构与 CAD 探索</h2>' +
-    '<div class="open-flow"><span>RTL</span><span>综合</span><span>布局布线</span><span>时序分析</span></div>' +
-    '<p class="fine">支持硬核 NoC 与 3D FPGA 架构探索，复现须记录器件模型、约束与版本。</p></div>' +
+  openTools.body = '<div class="two-column tools-layout"><div class="stack">' +
+    '<div class="vtr-runner-box"><div class="vtr-head"><h2>2025 · VTR 9 开源 CAD 流程</h2>' +
+    '<button type="button" class="pulse-trigger small" data-run-vtr>▶ 模拟运行</button></div>' +
+    '<div class="open-flow" id="vtr-flow-steps">' +
+    '<span data-vtr-step="0" class="vtr-active">RTL</span><span data-vtr-step="1">Parmys 综合</span>' +
+    '<span data-vtr-step="2">布局布线</span><span data-vtr-step="3">时序分析</span></div>' +
+    '<p class="fine" id="vtr-step-note">支持硬核 NoC 与 3D FPGA 架构探索，点击“模拟运行”可逐步高亮四阶段。</p></div>' +
     panel('从瓶颈回到技术路线', 'future', [['hetero','异构'],['chiplet','芯粒'],['open','EDA']], futureMarkup('hetero'), 'future-lab') +
     '</div><section class="evidence-update tools-case has-shot">' +
     '<div><span>ACM TRETS · 2026</span><h2>OmpSs@FPGA · 多节点集群编程</h2>' +
@@ -557,6 +643,7 @@
     const value = state.period;
     const extraDelay = routeDelays[state.timing];
     const slack = Math.round((value - logicDelay - extraDelay) * 10) / 10;
+    const fmax = Math.round(1000 / value);
     input.value = value;
     const track = input.closest('.lab-readout').querySelector('.timing-track');
     track.style.setProperty('--deadline', value / maxPeriod * 100 + '%');
@@ -568,6 +655,12 @@
     output.classList.toggle('violation', slack < 0);
     output.parentElement.classList.toggle('violation', slack < 0);
     output.setAttribute('aria-label', slack < 0 ? '建立时序违例' : '满足建立时序');
+    const fmaxEl = document.querySelector('[data-timing-fmax]');
+    if (fmaxEl) fmaxEl.textContent = (slack >= 0 ? 'PASS · ' : '违例 · ') + fmax + ' MHz';
+    const routeViz = document.querySelector('[data-route-viz]');
+    if (routeViz) routeViz.dataset.routeViz = state.timing;
+    const routeCap = document.querySelector('[data-route-caption]');
+    if (routeCap) routeCap.textContent = state.timing === 'compact' ? '紧凑布线 · 1.2 ns' : '拥塞绕行 · 2.4 ns';
   }
 
   function select(name, value) {
@@ -579,9 +672,14 @@
     if (views[name]) readout.innerHTML = views[name](value);
     if (name === 'timing') readTiming();
     if (name === 'engine') {
+      const targets = accelerator[value].targets || [];
       document.querySelectorAll('[data-engine-target]').forEach(block =>
-        block.classList.toggle('engine-active', block.dataset.engineTarget === accelerator[value].target));
-      replay(document.querySelector('.noc-bus'), 'engine-signal');
+        block.classList.toggle('engine-active', targets.includes(block.dataset.engineTarget)));
+      const noc = document.querySelector('.noc-bus');
+      if (noc) {
+        noc.classList.toggle('noc-all', value === 'all');
+        replay(noc, 'engine-signal');
+      }
     }
     if (name === 'benchmark') {
       for (const summary of document.querySelectorAll('[data-benchmark-summary]')) {
@@ -589,6 +687,57 @@
       }
     }
   }
+
+  /* Interactive handlers for Chapter 3-5 custom micro-labs */
+  const p10Specs = {
+    io: { w: 92, html: '<b>最高 572 路 1.0–3.3V I/O</b> · 支持 MIPI 3.2 Gb/s，直连服务器板级管理与交换控制信号。' },
+    pcie: { w: 82, html: '<b>PCIe Gen4 ×8 硬核 IP</b> · 直接对接主机或加速卡，省去软逻辑高速协议栈开销。' },
+    lut: { w: 76, html: '<b>218,000 系统逻辑单元</b> · 6.8 Mb BRAM + 18.0 Mb UltraRAM，16nm FinFET 成本优化。' },
+    sec: { w: 88, html: '<b>PQC CNSA 2.0 硬件安全</b> · 集成后量子密码启动校验，官方生命周期承诺至 2045 年以后。' },
+  };
+  const p12Ompss = {
+    '8':  { imp: 54, omp: 42, iv: '1.28×', ov: '1.00×', note: '8 节点规模下通信开销尚小，IMP 相对 OMPIF 提速约 <b>1.28×</b>，两种方式均接近线性扩展。' },
+    '16': { imp: 72, omp: 46, iv: '1.56×', ov: '1.00×', note: '16 节点下全局同步点开始拖慢 OMPIF，IMP 按依赖传输优势扩大至约 <b>1.56×</b>。' },
+    '32': { imp: 92, omp: 50, iv: '1.85×', ov: '1.00×', note: '32 节点下 IMP 去除全局同步点，相对 OMPIF 提速 <b>1.85×</b>，并行效率 <b>82%</b>（图 11(e)）。' },
+  };
+  const p13Scopes = {
+    chip: {
+      head: '仅 FPGA 推理阶段', fpgaW: 100, hostW: 0,
+      a: '8.536 W', ad: 'Vivado 估算的片上功耗',
+      b: '200 MHz', bd: 'FPGA 卷积流水线工作主频',
+      note: '仅统计 FPGA 片上卷积与 Vivado 功耗估算，未计入主机 CPU 后处理与片外 DDR 搬运功耗。',
+    },
+    e2e: {
+      head: '36.686 ms (27.2 FPS)', fpgaW: 68, hostW: 32,
+      a: '27.2 FPS', ad: '端到端单帧折算（含主机后处理）',
+      b: '8.536 W', bd: 'Vivado 估算的片上功耗',
+      note: '两项指标边界不同：27.2 FPS 含主机耗时，8.536 W 仅估算 FPGA 片上，不含主机与板卡外存功耗。',
+    },
+    full: {
+      head: '整机能效审计口径', fpgaW: 48, hostW: 52,
+      a: '片外访存', ad: '权重反复搬运拉高整机能耗',
+      b: '整机口径', bd: '须并计主机 + 板卡 + DDR 实测',
+      note: '横向对比 FPGA 与 GPU/ASIC 能效时，必须统一把主机后处理、PCIe 传输与外存实测功率算在同一边界内。',
+    },
+  };
+  const p15Stages = {
+    design: { tag: '关键验收 · 架构与高速 IP', text: '重点核对：可用逻辑/BSRAM 密度、28G/56G 高速收发器眼图稳定性，以及硬核 IP 在满载下的温升与时序。' },
+    fab: { tag: '关键验收 · 制造与先进封装', text: '重点核对：1xnm 及先进节点流片通道、大芯片良率爬坡、HBM/2.5D 封装测试与高可靠车规/通信认证。' },
+    eda: { tag: '关键验收 · EDA 与 IP 生态', text: '重点核对：超大规模工程布局布线收敛率与编译耗时，以及跨代器件可迁移的 IP 核与 Agent 辅助工具成熟度。' },
+    app: { tag: '关键验收 · 场景与工程反馈', text: '重点核对：68DR/52DR 等器件导入通信客户真实板卡后的长期稳定性，形成“量产 → 反馈 → 迭代”正循环。' },
+  };
+  const p17Ucie = {
+    '1.1': { cls: 'ucie-speed-1', rate: '16–32 GT/s', sub: 'AMD 2026 Versal RF 公告采用 UCIe 1.1', note: '2026.08 AMD 公布部分 Versal RF 支持 UCIe 1.1，连接同封装专用加速器芯粒。' },
+    '2.0': { cls: 'ucie-speed-2', rate: '32 GT/s · 3D', sub: 'UCIe 2.0 增加 3D 封装与系统可测性', note: 'UCIe 2.0 完善 2.5D/3D 堆叠互连与全生命周期可测试管理框架（DFx）。' },
+    '3.0': { cls: 'ucie-speed-3', rate: '48 / 64 GT/s', sub: 'UCIe 3.0 规范（2025.08）带宽翻倍', note: '2025.08 UCIe 3.0 规范发布，新增 48 与 64 GT/s 数据率，较 2.0 带宽翻倍。' },
+  };
+  const vtrStepDescs = [
+    '阶段 1/4 · 读入 Verilog / SystemVerilog RTL 设计与自定义架构 XML。',
+    '阶段 2/4 · Parmys 逻辑综合与工艺映射，生成 LUT/DSP/BRAM 网表。',
+    '阶段 3/4 · 时序与拥塞驱动布局布线（支持硬核 NoC 与 3D 堆叠架构）。',
+    '阶段 4/4 · 静态时序分析（STA），输出 Fmax、关键路径与布线通道宽度。',
+  ];
+  let vtrTimer = null;
 
   function apply(next, force = false) {
     if (!next) return;
@@ -620,10 +769,139 @@
     apply(initial, true);
     if (preview) return;
     document.addEventListener('click', event => {
-      const button = event.target.closest('[data-lab]');
+      const button = event.target.closest('button');
       if (!button) return;
-      select(button.dataset.lab, button.dataset.choice);
-      publish();
+      if (button.dataset.lab) {
+        select(button.dataset.lab, button.dataset.choice);
+        publish();
+        return;
+      }
+      if (button.dataset.p10Equity) {
+        const isSl = button.dataset.p10Equity === 'sl';
+        document.querySelectorAll('[data-p10-equity]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        document.querySelector('.seg-sl')?.classList.toggle('active', isSl);
+        document.querySelector('.seg-intel')?.classList.toggle('active', !isSl);
+        const val = document.getElementById('p10-donut-val');
+        const sub = document.getElementById('p10-donut-sub');
+        const txt = document.getElementById('p10-equity-text');
+        if (val) val.textContent = isSl ? '51%' : '49%';
+        if (sub) sub.textContent = isSl ? '控股方' : '保留股权';
+        if (txt) txt.innerHTML = isSl
+          ? '<b>Silver Lake 取得 51% 控股权</b><p>2025-09-12 完成交割（约 33 亿美元股权估值），Altera 独立组织器件路线与工具生态。</p>'
+          : '<b>Intel 保留 49% 少数股权</b><p>交割后 Intel 剥离并表，改为权益法核算，Altera 以独立公司形态推进 Agilex 2X 路线图。</p>';
+        return;
+      }
+      if (button.dataset.p10Spec) {
+        const info = p10Specs[button.dataset.p10Spec];
+        if (!info) return;
+        document.querySelectorAll('[data-p10-spec]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        const bar = document.getElementById('p10-spec-bar');
+        const desc = document.getElementById('p10-spec-desc');
+        if (bar) bar.style.width = info.w + '%';
+        if (desc) desc.innerHTML = info.html;
+        return;
+      }
+      if (button.dataset.triggerPulse) {
+        const sig = document.querySelector('.live-pipeline .flow-signal');
+        if (sig) replay(sig, 'burst-fire');
+        return;
+      }
+      if (button.dataset.fenixPath) {
+        const isInfer = button.dataset.fenixPath === 'infer';
+        document.querySelectorAll('[data-fenix-path]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        const viz = document.getElementById('fenix-path-viz');
+        const target = document.getElementById('fenix-target-node');
+        const note = document.getElementById('fenix-sim-note');
+        if (viz) { viz.classList.toggle('is-infer', isInfer); viz.classList.toggle('is-fast', !isInfer); }
+        if (target) target.textContent = isInfer ? 'ZU19EG 推理' : '线速出端口';
+        if (note) note.innerHTML = isInfer
+          ? '可疑流特征分流至 FPGA：§7.5 正文 <b>1.2 µs</b> / 图 11 推理柱 <b>2.3 µs</b>。'
+          : '常规流量不经 FPGA，由 Tofino 2 交换芯片按硬件线速直接转发，保持零额外抖动。';
+        return;
+      }
+      if (button.dataset.ompssNodes) {
+        const info = p12Ompss[button.dataset.ompssNodes];
+        if (!info) return;
+        document.querySelectorAll('[data-ompss-nodes]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        const bi = document.getElementById('ompss-bar-imp');
+        const bo = document.getElementById('ompss-bar-omp');
+        const vi = document.getElementById('ompss-val-imp');
+        const vo = document.getElementById('ompss-val-omp');
+        const nt = document.getElementById('ompss-sim-note');
+        if (bi) bi.style.width = info.imp + '%';
+        if (bo) bo.style.width = info.omp + '%';
+        if (vi) vi.textContent = info.iv;
+        if (vo) vo.textContent = info.ov;
+        if (nt) nt.innerHTML = info.note;
+        return;
+      }
+      if (button.dataset.p13Scope) {
+        const sc = p13Scopes[button.dataset.p13Scope];
+        if (!sc) return;
+        document.querySelectorAll('[data-p13-scope]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        const bar = document.getElementById('p13-seg-bar');
+        if (bar) {
+          bar.querySelector('.seg-fpga').style.width = sc.fpgaW + '%';
+          bar.querySelector('.seg-host').style.width = sc.hostW + '%';
+          bar.querySelector('.seg-host').style.display = sc.hostW ? '' : 'none';
+        }
+        document.getElementById('p13-headline').textContent = sc.head;
+        document.getElementById('p13-kpi-a').textContent = sc.a;
+        document.getElementById('p13-kpi-ad').textContent = sc.ad;
+        document.getElementById('p13-kpi-b').textContent = sc.b;
+        document.getElementById('p13-kpi-bd').textContent = sc.bd;
+        document.getElementById('p13-note').textContent = sc.note;
+        return;
+      }
+      if (button.dataset.timingPreset) {
+        const [per, route] = button.dataset.timingPreset.split(':');
+        state.period = Number(per);
+        select('timing', route);
+        publish();
+        return;
+      }
+      if (button.dataset.p15Stage) {
+        const st = p15Stages[button.dataset.p15Stage];
+        if (!st) return;
+        document.querySelectorAll('[data-p15-stage]').forEach(b => {
+          const active = b === button;
+          b.classList.toggle('active', active);
+          b.setAttribute('aria-pressed', String(active));
+        });
+        document.getElementById('p15-gate-tag').textContent = st.tag;
+        document.getElementById('p15-gate-text').textContent = st.text;
+        return;
+      }
+      if (button.dataset.p17Ucie) {
+        const u = p17Ucie[button.dataset.p17Ucie];
+        if (!u) return;
+        document.querySelectorAll('[data-p17-ucie]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        const row = document.getElementById('p17-chiplet-row');
+        if (row) {
+          row.classList.remove('ucie-speed-1', 'ucie-speed-2', 'ucie-speed-3');
+          row.classList.add(u.cls);
+        }
+        document.getElementById('p17-ucie-rate').textContent = u.rate;
+        document.getElementById('p17-ucie-sub').textContent = u.sub;
+        document.getElementById('p17-ucie-note').textContent = u.note;
+        return;
+      }
+      if ('runVtr' in button.dataset) {
+        clearInterval(vtrTimer);
+        let idx = 0;
+        const steps = [...document.querySelectorAll('[data-vtr-step]')];
+        const note = document.getElementById('vtr-step-note');
+        const stepTo = i => {
+          steps.forEach((el, k) => el.classList.toggle('vtr-active', k === i));
+          if (note) note.textContent = vtrStepDescs[i];
+        };
+        stepTo(0);
+        vtrTimer = setInterval(() => {
+          idx++;
+          if (idx >= steps.length) { clearInterval(vtrTimer); return; }
+          stepTo(idx);
+        }, 700);
+      }
     });
     document.addEventListener('input', event => {
       if (!event.target.matches('[data-timing-period]')) return;

@@ -615,4 +615,356 @@
 }
 .unified-footer-bar .primary-button { margin: 0; }
 
+/* === Chapters 3–5 Interactive Labs & Visual Polish === */
+.interactive-card { background: linear-gradient(155deg, #ffffff 10%, #edf5f9 100%); box-shadow: 0 10px 26px #143d5912; }
+.card-head-row { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; }
+.live-chip-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 99px;
+  background: #143b55;
+  color: #a9e6f4;
+  font: 700 13px var(--number);
+  white-space: nowrap;
+}
+.mini-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+.mini-pills button {
+  padding: 5px 11px;
+  border: 1px solid #b8cddb;
+  border-radius: 5px;
+  background: #fff;
+  color: #20455e;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .18s, color .18s, transform .15s, border-color .18s;
+}
+.mini-pills button:hover { background: #e1f1f7; transform: translateY(-1px); }
+.mini-pills button[aria-pressed="true"] {
+  background: #154260;
+  border-color: #154260;
+  color: #fff;
+  box-shadow: 0 3px 10px #15426030;
+}
+
+/* Page 10: Equity Donut + SU200P Spec Explorer */
+.equity-visual { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; align-items: center; padding: 6px 0; }
+.equity-donut { width: 108px; height: 108px; }
+.donut-bg { fill: none; stroke: #dbe8f0; stroke-width: 13; }
+.donut-seg { fill: none; stroke-width: 13; transform: rotate(-90deg); transform-origin: 60px 60px; transition: stroke-width .22s, opacity .22s; opacity: .5; }
+.donut-seg.seg-sl { stroke: #176b59; }
+.donut-seg.seg-intel { stroke: #2b6a94; }
+.donut-seg.active { stroke-width: 16; opacity: 1; }
+.donut-val { text-anchor: middle; font: 700 24px var(--number); fill: #123650; }
+.donut-sub { text-anchor: middle; font-size: 11px; fill: #4a6679; font-weight: 600; }
+.equity-readout b { display: block; font-size: 19px; color: #123b56; margin-bottom: 4px; }
+.equity-readout p { font-size: 15px !important; line-height: 1.45 !important; margin: 0; }
+.spec-explorer { display: grid; gap: 10px; padding: 4px 0; }
+.spec-pills { display: flex; flex-wrap: wrap; gap: 7px; }
+.spec-pills button {
+  padding: 6px 12px;
+  border: 1px solid #b6ccda;
+  border-radius: 5px;
+  background: #fff;
+  color: #1c445c;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .18s;
+}
+.spec-pills button[aria-pressed="true"] { background: #166b59; border-color: #166b59; color: #fff; }
+.spec-meter { display: grid; gap: 7px; }
+.spec-bar-track { height: 10px; border-radius: 99px; background: #d6e6ef; overflow: hidden; }
+.spec-bar-track i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #166b59, #24a18a); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.spec-meter p { font-size: 15px !important; line-height: 1.4 !important; margin: 0; }
+
+/* Page 11: Live Pipeline Pulse */
+.scenario-top-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+.scenario-top-row .lab-thesis { margin: 0; font-size: 20px; }
+.pulse-trigger {
+  padding: 7px 14px;
+  border: 1px solid #7cd9ec;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #1b6d85, #144d66);
+  color: #e9fbff;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform .15s, box-shadow .18s;
+}
+.pulse-trigger:hover { transform: translateY(-1px); box-shadow: 0 4px 14px #56c9e050; }
+.pulse-trigger.small { padding: 5px 12px; font-size: 13px; }
+.live-pipeline .flow-signal.active-stream {
+  position: absolute;
+  bottom: 2px;
+  left: 16%;
+  width: 34px;
+  height: 10px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #9ef5ff, #fff);
+  box-shadow: 0 0 14px #7be8fa;
+  animation: pipe-stream 2.2s linear infinite;
+}
+.live-pipeline .flow-signal.burst-fire { animation: pipe-stream .75s cubic-bezier(.2,.7,.2,1) 2; }
+@keyframes pipe-stream {
+  0% { left: 16%; opacity: 0; }
+  12% { opacity: 1; }
+  88% { opacity: 1; }
+  100% { left: 82%; opacity: 0; }
+}
+.pipeline-telemetry {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: #0d2336;
+  border: 1px solid #356078;
+  color: #b7d9e9;
+  font-size: 15px;
+}
+.pipeline-telemetry b { color: #8ff0ff; }
+.scenario-main-col { grid-template-rows: auto minmax(0, 1fr) auto auto; }
+
+/* Page 12: FENIX Path Simulator & OmpSs@FPGA Node Scaler */
+.fenix-metrics { grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr); }
+.fenix-sim-card {
+  display: grid;
+  align-content: space-between;
+  gap: 10px;
+  padding: 13px 16px !important;
+  background: linear-gradient(145deg, #132f46, #19455e) !important;
+  border-color: #2f6580 !important;
+  color: #e9f6fc;
+}
+.sim-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.sim-head > span { font-size: 14px; font-weight: 700; color: #9de1f0; }
+.fenix-path-viz {
+  display: grid;
+  grid-template-columns: 1fr auto 1.2fr auto 1.2fr;
+  align-items: center;
+  gap: 6px;
+}
+.fenix-path-viz i { color: #7cd5e8; font-style: normal; font-weight: 700; text-align: center; }
+.fenix-path-viz .pnode {
+  padding: 8px 6px;
+  border-radius: 5px;
+  background: #214e69;
+  border: 1px solid #63a0ba;
+  text-align: center;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f0f9fd;
+  transition: all .25s;
+}
+.fenix-path-viz.is-infer .pnode.fpga { background: #1c6b63; border-color: #8df0dc; box-shadow: 0 0 14px #56d6bf55; }
+.fenix-path-viz.is-fast .pnode.sw { background: #1e6288; border-color: #9be4ff; box-shadow: 0 0 12px #7bd5f755; }
+.fenix-path-viz.is-fast .pnode.fpga { background: #2d4c61; border-color: #7da2b5; }
+.sim-note { margin: 0 !important; font-size: 13.5px !important; color: #cde6f2 !important; line-height: 1.4 !important; }
+.sim-note b { color: #9cf2ff; }
+.fenix-kpi-row {
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding: 10px 14px !important;
+}
+.fenix-kpi-row strong { font-size: 36px !important; }
+.fenix-kpi-row h3 { font-size: 16px !important; }
+.fenix-kpi-row p { font-size: 13.5px !important; }
+.scale-bars { display: grid; gap: 7px; }
+.sbar-row { display: grid; grid-template-columns: 82px minmax(0, 1fr) 48px; align-items: center; gap: 8px; font-size: 13.5px; color: #d5ebf6; }
+.sbar-track { height: 14px; border-radius: 4px; background: #0e2436; overflow: hidden; }
+.sbar-track i { display: block; height: 100%; background: linear-gradient(90deg, #1aa393, #5ef0d6); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+.sbar-track i.muted-bar { background: linear-gradient(90deg, #4b6d85, #7297b0); }
+
+/* Page 13: Boundary Switcher (Tight Whitespace) */
+.p13-tight { gap: 24px; }
+.boundary-lab { grid-template-rows: auto auto minmax(0, 1fr) !important; gap: 14px !important; padding: 20px 24px !important; }
+.boundary-visual { display: grid; grid-template-rows: auto auto auto auto minmax(0, 1fr); align-content: stretch; gap: 12px; height: 100%; }
+.seg-bar-label { display: flex; justify-content: space-between; align-items: baseline; font-size: 16px; color: #2b4c63; }
+.seg-bar-label b { font: 700 22px var(--number); color: #9a4054; }
+.segmented-bar {
+  display: flex;
+  height: 44px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid #c5d6e2;
+  background: #e9f1f6;
+}
+.segmented-bar span {
+  display: grid;
+  place-items: center;
+  font-size: 14px;
+  font-weight: 700;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  transition: width .35s cubic-bezier(.2,.8,.2,1);
+}
+.segmented-bar .seg-fpga { background: linear-gradient(90deg, #1b6582, #258aa8); }
+.segmented-bar .seg-host { background: linear-gradient(90deg, #9a4054, #c5586d); }
+.boundary-kpis dt { font-size: 32px !important; }
+.boundary-kpis dd { font-size: 15.5px !important; }
+.t5-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+.t5-strip > div {
+  padding: 10px 12px;
+  border-radius: 6px;
+  background: #fff;
+  border: 1px solid #cedde6;
+  border-top: 3px solid #2b6f8c;
+}
+.t5-strip > div:last-child { border-top-color: #9a4054; }
+.t5-strip span { display: block; font-size: 13px; color: #496578; font-weight: 600; }
+.t5-strip b { display: block; margin-top: 3px; font: 700 20px var(--number); color: #123952; }
+.boundary-note { display: grid; align-content: center; font-size: 16px !important; line-height: 1.5 !important; padding: 12px 15px; border-radius: 6px; background: #fff; border-left: 3px solid #9a4054; margin: 0; }
+
+/* Page 14: Timing Lab + Live Mini Routing Grid (Tight Whitespace) */
+[data-slide="14"] .cad-vtr-layout { grid-template-columns: minmax(0, 1.28fr) minmax(0, 1fr); gap: 18px; }
+[data-slide="14"] .cad-left-col { gap: 10px; }
+[data-slide="14"] .timing-lab { display: flex; flex-direction: column; padding: 16px 20px; }
+[data-slide="14"] .timing-lab .lab-readout { flex: 1; display: grid; align-items: stretch; padding-top: 14px; }
+.timing-interactive-grid { display: grid; grid-template-columns: minmax(0, 1.32fr) 232px; gap: 16px; align-items: stretch; height: 100%; }
+.timing-controls-col { display: grid; grid-template-rows: auto 1fr auto; align-content: space-between; gap: 12px; }
+.timing-presets { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; padding-top: 8px; border-top: 1px solid #dce7ee; }
+.preset-label { font-size: 13.5px; color: #4a6678; font-weight: 600; }
+.timing-presets button {
+  padding: 5px 10px;
+  border: 1px solid #bfd1de;
+  border-radius: 5px;
+  background: #f3f8fb;
+  color: #19425c;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all .16s;
+}
+.timing-presets button:hover { background: #19425c; color: #fff; border-color: #19425c; }
+.fmax-pill {
+  margin-left: auto;
+  padding: 4px 10px;
+  border-radius: 99px;
+  background: #dff3ea;
+  color: #145e45;
+  font: 700 13px var(--number);
+}
+.timing-status.violation .fmax-pill { background: #fbe3e7; color: #9d2339; }
+.mini-route-grid {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px;
+  padding: 12px;
+  border-radius: 7px;
+  background: #12293e;
+  border: 1px solid #355b75;
+  text-align: center;
+}
+.mini-route-grid svg { width: 100%; height: auto; display: block; }
+[data-slide="14"] .cad-right-col .paper img { padding: 6px; object-fit: contain; }
+.grid-luts rect { fill: #254863; stroke: #4e7a96; stroke-width: 1; }
+.grid-luts .lut-src { fill: #1c8576; stroke: #8ff2de; }
+.grid-luts .lut-dst { fill: #2478a8; stroke: #94e2ff; }
+.grid-luts .lut-busy { fill: #6e3040; stroke: #e07b8f; }
+.route-path { fill: none; stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; transition: opacity .25s; }
+.compact-path { stroke: #67f0cf; stroke-dasharray: 6 4; animation: route-dash 1.2s linear infinite; }
+.detour-path { stroke: #ff7087; stroke-dasharray: 6 4; animation: route-dash 1.4s linear infinite; opacity: 0; }
+[data-route-viz="detour"] .compact-path { opacity: .18; }
+[data-route-viz="detour"] .detour-path { opacity: 1; }
+.route-caption { font: 700 12.5px var(--number); color: #9ce6f2; }
+[data-route-viz="detour"] .route-caption { color: #ff99aa; }
+@keyframes route-dash { to { stroke-dashoffset: -20; } }
+
+/* Page 15: Interactive 4-Stage Bottleneck Chain */
+.interactive-chain .risk-node {
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid #cbd9e4;
+  transition: transform .18s, border-color .18s, box-shadow .18s, background .18s;
+}
+.interactive-chain .risk-node:hover { transform: translateY(-3px); border-color: #9a4054; }
+.interactive-chain .risk-node.active {
+  background: linear-gradient(155deg, #fff, #fdf1f3);
+  border-color: #9a4054;
+  box-shadow: 0 8px 20px #9a405422, inset 0 3px 0 #9a4054;
+}
+.stage-gate-bar {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  border-radius: 6px;
+  background: #17344b;
+  color: #edf7fb;
+}
+.gate-badge {
+  padding: 5px 11px;
+  border-radius: 5px;
+  background: #9a4054;
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.stage-gate-bar p { margin: 0; font-size: 16px; line-height: 1.4; color: #d8ecf5; }
+
+/* Page 16: Live Animated NoC Bus */
+.live-noc { position: relative; overflow: hidden; }
+.live-noc .noc-packet {
+  position: absolute;
+  top: 50%;
+  left: -18%;
+  width: 20%;
+  height: 6px;
+  transform: translateY(-50%);
+  border-radius: 99px;
+  background: linear-gradient(90deg, transparent, #8ef4ff, #ffffff);
+  box-shadow: 0 0 12px #7ceeff;
+  animation: noc-glide 1.8s linear infinite;
+}
+.live-noc.noc-all .noc-packet { animation-duration: .85s; background: linear-gradient(90deg, transparent, #8ff7c8, #ffffff); }
+@keyframes noc-glide { from { left: -20%; } to { left: 105%; } }
+
+/* Page 17: Interactive UCIe Speed Lanes */
+.ucie-top-bar { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 14px 16px 0; position: relative; z-index: 2; }
+[data-slide="17"] .ucie-interactive .pack-diagram-label { position: static; }
+.ucie-bridge { display: grid; justify-items: center; gap: 6px; padding: 0 8px; }
+.ucie-bridge b { font: 700 16px var(--number); color: #123e5e; }
+.ucie-bridge b::before, .ucie-bridge b::after { content: none !important; }
+.ucie-lanes { display: grid; gap: 5px; width: 108px; }
+.ucie-lanes i {
+  display: block;
+  height: 5px;
+  border-radius: 99px;
+  background: repeating-linear-gradient(90deg, #1b7f9c 0 14px, #9deaf5 14px 22px);
+  background-size: 22px 100%;
+  animation: lane-flow 1.2s linear infinite;
+}
+.ucie-speed-2 .ucie-lanes i { animation-duration: .65s; background: repeating-linear-gradient(90deg, #167a69 0 14px, #8ff7de 14px 22px); background-size: 22px 100%; }
+.ucie-speed-3 .ucie-lanes i { animation-duration: .35s; background: repeating-linear-gradient(90deg, #5256a8 0 14px, #b8bcff 14px 22px); background-size: 22px 100%; }
+@keyframes lane-flow { from { background-position: 0 0; } to { background-position: 22px 0; } }
+
+/* Page 18: VTR 9 Runner + Future Gauges */
+.vtr-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.vtr-head h2 { margin: 0; }
+#vtr-flow-steps span { transition: all .25s; }
+#vtr-flow-steps span.vtr-active {
+  background: #174b68;
+  color: #fff;
+  border-color: #174b68;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 14px #174b6835;
+}
+.future-gauges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding: 6px 0; }
+.future-gauges small { display: block; font-size: 12.5px; color: #405d72; margin-bottom: 4px; font-weight: 600; }
+.future-gauges .gtrack { height: 8px; border-radius: 99px; background: #d8e6ef; overflow: hidden; }
+.future-gauges .gtrack i { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, #5559a0, #2390a8); transition: width .35s cubic-bezier(.2,.8,.2,1); }
+
+
 
