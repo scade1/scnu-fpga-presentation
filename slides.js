@@ -56,7 +56,7 @@
     {
       chapter: 0, section: '开篇', en: 'RECONFIGURABLE COMPUTING', title: '集成电路 · 信息产业的基石', short: '可重构的基石', dark: true, cover: true,
       citation: '', duration: 40,
-      body: `<div class="cover-brand"><img src="assets/brand/scnu_logo_transparent.png" alt="华南师范大学校徽"><div><strong>华南师范大学</strong><small>电子与信息工程学院</small></div></div><div class="cover-copy"><span class="eyebrow">INTEGRATED CIRCUITS × FPGA</span><h1>集成电路<span>信息产业的基石</span></h1><p class="cover-subtitle">以 FPGA 为例<br>从芯片集成到产业系统</p><p class="cover-detail"><span class="line"></span><span>逻辑与互连</span><span>系统与产业</span></p></div>${chip}<div class="cover-motto">艰苦奋斗 · 严谨治学 · 求实创新 · 为人师表</div>`,
+      body: `<div class="cover-brand"><img src="assets/brand/scnu_logo_transparent.png" alt="华南师范大学校徽"><div><strong>华南师范大学</strong><small>电子科学与工程学院（微电子学院）</small></div></div><div class="cover-copy"><span class="eyebrow">INTEGRATED CIRCUITS × FPGA</span><h1>集成电路<span>信息产业的基石</span></h1><p class="cover-subtitle">以 FPGA 为例<br>从芯片集成到产业系统</p><p class="cover-detail"><span class="line"></span><span>逻辑与互连</span><span>系统与产业</span></p></div>${chip}<div class="cover-motto">艰苦奋斗 · 严谨治学 · 求实创新 · 为人师表</div>`,
     },
     {
       chapter: 0, section: '研究路径', en: 'RESEARCH FRAMEWORK', title: '沿五个维度，理解可重构集成电路', short: '五段式论述路径',
@@ -183,7 +183,7 @@
         ['10','GAIDE B, et al.','Xilinx adaptive compute acceleration platform: Versal architecture[C]//FPGA.','2019: 84–93.'],
         ['11','KILBY J S.','Miniaturized electronic circuits: US 3138743[P].','1964-06-23.'],
         ['12','NOYCE R N.','Semiconductor device-and-lead structure: US 2981877[P].','1961-04-25.'],
-      ].map(x=>`<div class="reference-item"><span class="ref-no">[${x[0]}]</span><div><b>${x[1]}</b> ${x[2]} ${x[3]}</div></div>`).join('')}</div><div class="bibliography-side"><span class="eyebrow">TRACEABLE SOURCES</span><div class="big-number" style="margin-top:21px">34</div><p>篇调研资料<br>期刊 · 会议 · 专利<br>政策 · 数据手册 · 年报</p><button class="primary-button" data-action="library">打开完整文献库 ↗</button><div class="thanks">感谢聆听<br>敬请批评指正<small>华南师范大学 电子与信息工程学院</small></div></div></div>`,
+      ].map(x=>`<div class="reference-item"><span class="ref-no">[${x[0]}]</span><div><b>${x[1]}</b> ${x[2]} ${x[3]}</div></div>`).join('')}</div><div class="bibliography-side"><span class="eyebrow">TRACEABLE SOURCES</span><div class="big-number" style="margin-top:21px">34</div><p>篇调研资料<br>期刊 · 会议 · 专利<br>政策 · 数据手册 · 年报</p><button class="primary-button" data-action="library">打开完整文献库 ↗</button><div class="thanks">感谢聆听<br>敬请批评指正<small>华南师范大学 电子科学与工程学院（微电子学院）</small></div></div></div>`,
     },
   ];
   window.DECK_SLIDES = slides;
