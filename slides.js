@@ -21,6 +21,26 @@
     ['体系结构的新黄金时代', 'S5-08', 'Hennessy & Patterson · CACM, 2019'],
     ['处理器性能增长曲线', 'S5-08', 'Hennessy & Patterson, 2019 · Fig. 6 · SPECintCPU'],
     ['OpenFPGA · 原始论文', 'S5-04', 'Tang et al. · IEEE Micro, 2020 · 作者主页论文预览'],
+    ['SPAC · 交换机实现与性能', 'N26-07', 'Li 等 · IEEE FCCM 2026 · Table I，作者版 PDF 第 7 页'],
+    ['FENIX · 交换芯片与 FPGA 的架构', 'N26-01', 'Gao 等 · USENIX NSDI 2026 · Fig. 2，论文印刷页 869'],
+    ['FENIX · 流量分类与恶意软件检测', 'N26-01', 'Gao 等 · USENIX NSDI 2026 · Table 2，论文印刷页 876'],
+    ['FENIX · 延迟分解', 'N26-01', 'Gao 等 · USENIX NSDI 2026 · Fig. 11，论文印刷页 877。图中推理柱为 2.3 µs，§7.5 正文写 1.2 µs。'],
+    ['OmpSs@FPGA · 集群扩展性', 'N26-08', 'Filgueras 等 · ACM TRETS 2026 · Fig. 11(e) 为 Cholesky，作者版 PDF 第 26 页'],
+    ['YOLOv5n · 板卡实验检测结果', 'N26-09', 'Wang 等 · Electronics 2026 · Fig. 11，PDF 第 22 页'],
+    ['YOLOv5n · 单帧延迟分解', 'N26-09', 'Wang 等 · Electronics 2026 · Table 5，PDF 第 22 页'],
+    ['复旦微电 · 2026 半年报 RFSoC 原文', 'N26-03', '复旦微电 2026 年半年度报告，第 15–16 页：68DR/52DR 完成流片、测试与可靠性验证'],
+    ['AMD DS950 · CLB 与 LUT 规格原文', 'N26-12', 'AMD DS950 v2.12（2026-11-09），第 32 页：1×6输入或 2×5输入共享 LUT'],
+    ['高云 GW5A · 表 1-1 器件资源', 'N26-14', 'Gowin DS1103E（2026-09），第 12 页 Table 1-1：GW5A-25/60/138 资源规格'],
+    ['AMD Versal RF · UCIe 1.1 公告', 'N26-13', 'AMD Newsroom（2026-08-25）：Versal 自适应 SoC 引入同封装 UCIe 芯粒互连'],
+    ['Altera Agilex 2X · HyperFlow 报道', 'N26-04', '至顶网（2026-10-29）：Agilex 27 引入分布式 HyperFlow 片上网络，2027 下半年供样'],
+    ['安路科技 · 凤凰系列放量动态', 'N26-15', '安路科技官网（2026-11-06）：2026 前三季度营收与凤凰系列销售占比提升'],
+    ['AMD Versal Gen 2 · 全系列资源对比', 'N26-16', 'AMD DS950 表 1：AI Edge Gen 2 / Prime Gen 2 / Premium / RF 架构与资源对照'],
+    ['Intel Form 8-K · Altera 股权交割原文', 'N26-05', 'Intel SEC Form 8-K（2025-09-12）Item 2.01：Silver Lake 51% / Intel 49%'],
+    ['AMD SU200P · 规格与量产中文报道', 'N26-02', 'DOIT（2026-06）：Spartan UltraScale+ SU200P 16nm / 572 I/O / PCIe Gen4×8'],
+    ['新思科技 · HAPS-200 中文官方公告', 'N26-10', '新思科技中国新闻中心（2026-03-11）：软件定义硬件辅助验证与 HAPS-200 平台'],
+    ['UCIe 3.0 · 官方规范要点', 'N26-11', 'UCIe Consortium（2025-08）：UCIe 3.0 新增 48 GT/s 与 64 GT/s 数据率'],
+    ['HeiChips 2025 · FABulous eFPGA 版图', 'N26-18', 'HeiChips 2025 Tapeout（IHP SG13G2）：片上中央 FABulous eFPGA 与用户模块互连'],
+    ['VTR 9 / VPR · FPGA 布局布线可视化', 'N26-17', 'VTR 9 官方文档 Fig. 1.2：开源布局布线与逻辑块互连通道可视化'],
   ].map((e, i) => ({id: i + 1, title: e[0], ref: e[1], caption: e[2], src: `assets/evidence/c${String(i + 1).padStart(2, '0')}.png`}));
   const figureTitles = ['IC 与 FPGA 发展历程全景时间轴', 'FPGA 微观硬件架构解析', '四类计算架构的五维定性对照', 'FPGA 产业应用矩阵', '技术与产业挑战双维模型', '后摩尔时代 FPGA 演化路径'];
   const figures = figureTitles.map((title, i) => ({id: `f${i + 1}`, title, src: `assets/figures/f${String(i + 1).padStart(2, '0')}.png`, caption: '架构与机制示意。'}));
@@ -31,7 +51,7 @@
   };
   const point = (n, title, text) => `<div class="point"><span class="point-no">${n}</span><div><h3>${title}</h3><p>${text}</p></div></div>`;
   const stat = (n, label, unit = '') => `<div class="stat"><div class="big-number">${n}<span class="number-unit">${unit}</span></div><p class="metric-title">${label}</p></div>`;
-  const chip = `<div class="chip-scene" aria-label="FPGA 可编程逻辑阵列艺术示意"><div class="chip-orbit"></div><div class="chip-board"><svg class="circuit-lines" viewBox="0 0 570 570" aria-hidden="true">${Array.from({length:12},(_,i)=>`<path d="M0 ${35+i*43} H${90+(i%3)*13} V${150+i*19} H180 M570 ${35+i*43} H${477-(i%3)*13} V${150+i*19} H390 M${35+i*43} 0 V100 H${150+i*19} V180 M${35+i*43} 570 V470 H${150+i*19} V390"/>`).join('')}</svg><div class="chip-package"><div class="chip-die">${'<i></i>'.repeat(64)}</div><div class="chip-lettering">FPGA</div><span class="chip-code">FIELD PROGRAMMABLE · 1985—</span></div></div><div class="chip-float float-a">LUT<span>RECONFIGURABLE LOGIC</span></div><div class="chip-float float-b">DSP / BRAM<span>HETEROGENEOUS FABRIC</span></div><div class="chip-float float-c">BITSTREAM<span>HARDWARE, REDEFINED.</span></div><p class="chip-caption">ARCHITECTURE VISUALIZATION · 示意</p></div>`;
+  const chip = `<div class="chip-scene" aria-label="FPGA 可编程逻辑阵列艺术示意"><div class="chip-orbit"></div><div class="chip-board"><svg class="circuit-lines" viewBox="0 0 570 570" aria-hidden="true">${Array.from({length:12},(_,i)=>`<path d="M0 ${35+i*43} H${90+(i%3)*13} V${150+i*19} H180 M570 ${35+i*43} H${477-(i%3)*13} V${150+i*19} H390 M${35+i*43} 0 V100 H${150+i*19} V180 M${35+i*43} 570 V470 H${150+i*19} V390"/>`).join('')}</svg><div class="chip-package"><div class="chip-die">${'<i></i>'.repeat(64)}</div><div class="chip-lettering">FPGA</div><span class="chip-code">FIELD PROGRAMMABLE GATE ARRAY</span></div></div><div class="chip-float float-a">LUT<span>RECONFIGURABLE LOGIC</span></div><div class="chip-float float-b">DSP / BRAM<span>HETEROGENEOUS FABRIC</span></div><div class="chip-float float-c">BITSTREAM<span>HARDWARE, REDEFINED.</span></div><p class="chip-caption">ARCHITECTURE VISUALIZATION · 示意</p></div>`;
   const slides = [
     {
       chapter: 0, section: '开篇', en: 'RECONFIGURABLE COMPUTING', title: '集成电路 · 信息产业的基石', short: '可重构的基石', dark: true, cover: true,
