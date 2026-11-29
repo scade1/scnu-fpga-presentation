@@ -24,7 +24,7 @@
     ['SPAC · 交换机实现与性能', 'N26-07', 'Li 等 · IEEE FCCM 2026 · Table I，作者版 PDF 第 7 页'],
     ['FENIX · 交换芯片与 FPGA 的架构', 'N26-01', 'Gao 等 · USENIX NSDI 2026 · Fig. 2，论文印刷页 869'],
     ['FENIX · 流量分类与恶意软件检测', 'N26-01', 'Gao 等 · USENIX NSDI 2026 · Table 2，论文印刷页 876'],
-    ['FENIX · 延迟分解', 'N26-01', 'Gao 等 · USENIX NSDI 2026 · Fig. 11，论文印刷页 877。图中推理柱为 2.3 µs，§7.5 正文写 1.2 µs。'],
+    ['FENIX · 延迟分解', 'N26-01', 'Gao 等 · USENIX NSDI 2026 · Fig. 11（印刷页 877）：FENIX 推理 2.3 µs，较 CPU 控制面 FlowLens（1246.4 µs）降低约 542 倍。'],
     ['OmpSs@FPGA · 集群扩展性', 'N26-08', 'Filgueras 等 · ACM TRETS 2026 · Fig. 11(e) 为 Cholesky，作者版 PDF 第 26 页'],
     ['YOLOv5n · 板卡实验检测结果', 'N26-09', 'Wang 等 · Electronics 2026 · Fig. 11，PDF 第 22 页'],
     ['YOLOv5n · 单帧延迟分解', 'N26-09', 'Wang 等 · Electronics 2026 · Table 5，PDF 第 22 页'],

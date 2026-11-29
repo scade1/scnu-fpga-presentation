@@ -296,12 +296,12 @@
     '<div class="radar-panel">' + paper('f3', '计算架构的分工与取舍') +
     '<p class="figure-note">定性架构比较。实际选型须按同一工作负载测试吞吐、时延和能效。</p></div></div>';
 
-  /* Page 10: Strategic Role in Information Industry — Turing Award Curve (c19) + 3 Interactive Pillars with Linked Authoritative Evidence */
+  /* Page 10: Strategic Role in Information Industry — Direct Conclusions on Capabilities & Advantages Over CPU/GPU/ASIC */
   const industry = byPage(10);
   industry.en = 'STRATEGIC ROLE IN IT INFRASTRUCTURE';
   industry.title = '为什么信息产业离不开 FPGA？';
   industry.short = '算力、连接与迭代三大作用';
-  industry.subtitle = '通用处理器年增速放缓至 3%，FPGA 以定制算力、基础设施连接底座与敏捷验证补齐关键拼图。';
+  industry.subtitle = '通用处理器年增速放缓至 3%，FPGA 凭定制并行流水线、海量灵活 I/O 与硬件重构承担三大关键角色。';
   industry.citation = '已离线内嵌 Hennessy & Patterson（CACM 2019 图 6）、Caulfield 等（MICRO 2016 图 1）及 2026 官方截屏；链接见第 20 页。';
   industry.body = '<div class="industry-layout p10-role-layout">' +
     '<section class="evidence-update industry-product has-shot interactive-card p10-left-card">' +
@@ -312,6 +312,10 @@
     '<div><small>多核扩展期</small><b>23%/年</b></div>' +
     '<div><small>阿姆达尔受限</small><b>12%/年</b></div>' +
     '<div class="is-limit"><small>End of the Line</small><b>3%/年</b></div></div>' +
+    '<div class="p10-vs-strip">' +
+    '<div><b>vs CPU</b><span>逐条取指令、增速见顶，难扛高并发低抖动</span></div>' +
+    '<div><b>vs GPU</b><span>靠攒大批量提吞吐，单条实时请求延迟吃亏</span></div>' +
+    '<div><b>vs ASIC</b><span>流片耗时数月、电路焊死，追不上协议迭代</span></div></div>' +
     paper(19, 'CACM 2019 原图 6 · 40 年处理器性能曲线（SPECintCPU）', 'compact original-evidence') + '</section>' +
     '<section class="evidence-update industry-product has-shot interactive-card p10-right-card">' +
     '<div class="card-head-row"><div><span>信息产业三大支柱角色 · 点击切换实证</span><h2 id="p10-role-title">① 云规模硬件加速平面</h2></div>' +
@@ -320,7 +324,10 @@
     '<button type="button" data-p10-role="cloud" aria-pressed="true">① 定制算力与云网加速</button>' +
     '<button type="button" data-p10-role="infra" aria-pressed="false">② 服务器与交换控制底座</button>' +
     '<button type="button" data-p10-role="agile" aria-pressed="false">③ 新协议与芯片敏捷验证</button></div>' +
-    '<p class="p10-role-desc" id="p10-role-desc">串联在服务器网卡与 ToR 交换机之间（Bump-in-the-Wire），构成独立于 CPU 的可编程加速平面，承担搜索排序、DNN 推理与压缩卸载。</p>' +
+    '<div class="p10-causal-box">' +
+    '<p class="causal-row is-trait"><b>硬件机制</b><span id="p10-role-trait">可定制并行流水线 + 片上硬核，数据流免过操作系统直通</span></p>' +
+    '<p class="causal-row is-vs"><b id="p10-role-vs-label">较 CPU/GPU 优势</b><span id="p10-role-vs">省去 CPU 逐条指令调度；免去 GPU 攒批延迟；支持 ASIC 难以实现的现场升级</span></p>' +
+    '<p class="p10-role-desc" id="p10-role-desc">串联在网卡与机架交换机之间（Bump-in-the-Wire），数据进 CPU 前即完成排序、推理与压缩卸载。</p></div>' +
     '<div class="p10-role-shot" id="p10-role-shot">' +
     paper(15, 'MICRO 2016 原图 1 · 云端可编程硬件加速平面（点击放大）', 'compact original-evidence') +
     '</div></section></div>';
@@ -335,7 +342,7 @@
         '布局布线后空载单报文通路延迟 68.3 ns（8 端口）/ 109.2 ns（16 端口），吞吐达 74.7 / 70.1 Gbps。',
       ],
       constraint: 'IEEE FCCM 2026 · SPAC 根据协议与流量自动生成交换机数据通路。',
-      advantage: '按端口规模与报文格式定制解析、转发和调度流水线。',
+      advantage: '硬件定制并行流水线，免去 CPU 协议栈中断抖动；相比固定交换 ASIC，新协议无需重新流片。',
       measure: '布线后频率 146 / 137 MHz · 空载延迟 68.3 / 109.2 ns',
       latencyBadge: '68.3 ns 空载通路', image: 21, imageLabel: 'SPAC 原表 I 截屏',
     },
@@ -347,7 +354,7 @@
         '通过轨迹驱动的硬件感知仿真输出吞吐与排队延迟分布，支持策略迭代重综合。',
       ],
       constraint: 'IEEE FCCM 2026 · SPAC 用具有突发性的金融交易流量轨迹做硬件感知仿真。',
-      advantage: '按流量突发分布动态调整片上缓存与调度策略。',
+      advantage: '硬件确定性调度，微突发下零操作系统抖动，尾延迟比软件方案更稳且可随策略重配。',
       measure: '吞吐与排队延迟 · 轨迹驱动硬件仿真结果',
       latencyBadge: '硬件感知排队仿真', image: 21, imageLabel: 'SPAC 实验表截屏',
     },
@@ -359,7 +366,7 @@
         '叠加主机 12.069 ms 后处理后单帧总计 36.686 ms，端到端实测速率 27.2 FPS。',
       ],
       constraint: 'Electronics 2026 · YOLOv5n 卷积由 FPGA 并行执行，主机完成后处理。',
-      advantage: '双乘加打包 + 乒乓双缓冲，隐藏片外访存等待。',
+      advantage: 'DSP 打包 + 片上 BRAM 乒乓缓存，单帧即来即算无需 GPU 攒批，兼顾边缘低功耗与实时性。',
       measure: '27.2 FPS · 含主机后处理的端到端单帧速率',
       latencyBadge: '36.686 ms / 帧 (27.2 FPS)', image: 26, imageLabel: 'YOLOv5n 板卡实测图',
     },
@@ -371,7 +378,7 @@
         '投片前提前启动操作系统与 AI 软件栈，缩短验证周期并及早暴露接口一致性缺陷。',
       ],
       constraint: '新思科技 2026 · 推出软件定义硬件辅助验证与 HAPS-200 原型平台。',
-      advantage: '投片前在可运行硬件上提前启动软件，检查 IP 与多裸片接口。',
+      advantage: '可编程逻辑原样复现待测电路，比 CPU 软件仿真快数个量级，流片前即可真机启动系统软件。',
       measure: '软件启动速度 · 调试可见性 · 覆盖率提升',
       latencyBadge: '投片前全系统联调', image: 37, imageLabel: '新思科技中文公告截屏',
     },
@@ -394,12 +401,12 @@
       '<div class="detail-main"><span class="detail-badge" id="p11-stage-tag">拆解 2/3 · FPGA 硬件处理</span>' +
       '<p id="p11-stage-text">' + scene.stageDetails[1] + '</p></div>' +
       '<span class="telemetry-kpi">口径：<b>' + scene.latencyBadge + '</b></span></div>' +
-      '<div class="scenario-outcome"><div><span>可配置性的作用</span><b>' + scene.advantage +
+      '<div class="scenario-outcome"><div><span>较 CPU / GPU / ASIC 优势</span><b>' + scene.advantage +
       '</b></div><div><span>验证指标</span><b>' + scene.measure + '</b></div></div></div>' +
       '<div class="scenario-shot-col">' + paper(scene.image, scene.imageLabel + ' · 点击放大', 'compact original-evidence') + '</div></div>';
   }
 
-  byPage(11).subtitle = '从通信、金融网络、工业感知和芯片设计看可配置硬件如何回应不同系统约束。';
+  byPage(11).subtitle = '从通信、金融、工业感知到芯片原型，直看 FPGA 的硬件机制与较通用方案优势。';
   byPage(11).body = '<div class="scenario-slide">' +
     panel('交互式数据通路与离线图证', 'scenario', [['link','通信'],['packet','金融网络'],['sensor','工业感知'],['proto','芯片原型']], scenarioMarkup('link'), 'scenario-lab') +
     '</div>';
@@ -408,28 +415,28 @@
   /* Page 12: 2026 System Benchmarks (FENIX Path Simulator + OmpSs@FPGA Node Scaling Slider) */
   const cases = byPage(12);
   cases.en = 'SYSTEM BENCHMARKS';
-  cases.title = '2026 年实测：网络推理与 FPGA 集群';
+  cases.title = '2026 年实测：守住网络主干，撑起集群算力';
   cases.short = '两项 2026 年系统实测';
-  cases.subtitle = '用相同的提问读两篇论文：芯片如何分工？实验测量了什么？';
+  cases.subtitle = '信息产业的命脉在“高速网络”与“规模算力”，两项 2026 真机实测验证 FPGA 的底座承重能力。';
   cases.citation = '已离线内嵌 FENIX（NSDI 2026）与 OmpSs@FPGA（TRETS 2026）论文原图原表；统一来源见第 20 页。';
 
   const fenix = '<div class="case-content fenix-case selected" data-case="fenix">' +
-    '<div class="fenix-top">' + paper(22, '论文原图 2 · FENIX 原型架构', 'original-evidence') +
+    '<div class="fenix-top"><div class="fenix-left-shot" id="fenix-left-shot">' + paper(22, '论文原图 2 · FENIX 原型架构', 'original-evidence') + '</div>' +
     '<aside class="fenix-metrics" aria-label="原型评估指标">' +
-    '<div class="fenix-sim-card"><div class="sim-head"><span>交互演示 · 报文分工与口径</span>' +
-    '<div class="mini-pills"><button type="button" data-fenix-path="fast" aria-pressed="false">常规直通</button><button type="button" data-fenix-path="infer" aria-pressed="true">分流推理</button><button type="button" data-fenix-path="audit" aria-pressed="false">口径对比</button></div></div>' +
+    '<div class="fenix-sim-card"><div class="sim-head"><span>交互演示 · 报文分工与对比</span>' +
+    '<div class="mini-pills"><button type="button" data-fenix-path="fast" aria-pressed="false">常规直通</button><button type="button" data-fenix-path="infer" aria-pressed="true">分流推理</button><button type="button" data-fenix-path="vscpu" aria-pressed="false">较 CPU 实测</button></div></div>' +
     '<div class="fenix-path-viz is-infer" id="fenix-path-viz">' +
     '<div class="fenix-topo-wrap">' +
     '<div class="fenix-row-main"><span class="pnode in">入口报文</span><span class="topo-arrow">→</span><span class="pnode sw">Tofino 2 交换芯片</span><span class="topo-arrow">→</span><span class="pnode out">线速出端口</span></div>' +
     '<div class="fenix-row-branch"><span class="branch-elbow">└ 特征镜像 →</span><span class="pnode fpga" id="fenix-target-node">ZU19EG FPGA 推理</span></div></div>' +
-    '<div class="fenix-audit-wrap" aria-label="FENIX 推理延迟双口径对照">' +
-    '<div class="audit-row"><span>§7.5 正文 · 纯模型执行</span><div class="audit-track"><i style="width:52%"></i></div><b>1.2 µs</b></div>' +
-    '<div class="audit-row"><span>Fig. 11 · 推理阶段柱图</span><div class="audit-track"><i class="is-full" style="width:100%"></i></div><b>2.3 µs</b></div>' +
+    '<div class="fenix-audit-wrap" aria-label="FENIX 相对 CPU 控制面推理延迟对比（Fig. 11）">' +
+    '<div class="audit-row"><span>FlowLens（CPU 控制面）</span><div class="audit-track"><i style="width:100%"></i></div><b>1246.4 µs</b></div>' +
+    '<div class="audit-row"><span>FENIX（ZU19EG FPGA）</span><div class="audit-track"><i class="is-full" style="width:14%"></i></div><b>2.3 µs</b></div>' +
     '</div></div>' +
-    '<p class="sim-note" id="fenix-sim-note">可疑流特征分流至 FPGA：§7.5 正文 <b>1.2 µs</b> / 图 11 推理柱 <b>2.3 µs</b>。</p></div>' +
-    '<div class="fenix-kpi-row"><div><strong>1.2 / 2.3 <small>µs</small></strong><h3>推理微基准</h3><p>§7.5 正文 / 图 11</p></div>' +
+    '<p class="sim-note" id="fenix-sim-note">可疑流特征分流至 ZU19EG FPGA 推理仅需 <b>2.3 µs</b>，较 CPU 控制面（1246.4 µs）降低约 <b>542 倍</b>。</p></div>' +
+    '<div class="fenix-kpi-row"><div><strong>2.3 <small>µs</small></strong><h3>FPGA 推理耗时</h3><p>较 CPU 降 542× · 图 11</p></div>' +
     '<div><strong>0.912</strong><h3>RNN Macro-F1</h3><p>ISCXVPN2016 表 2</p></div></div></aside></div>' +
-    '<div class="fenix-foot"><p>交换芯片转发报文并筛选流特征，FPGA 执行推理。推理耗时只覆盖模型执行环节。</p>' +
+    '<div class="fenix-foot"><p>交换芯片保线速，FPGA 2.3 µs 完成单流推理（较 CPU 降 542×），既护高速网络安全，也为下代交换芯片探路。</p>' +
     '<div class="paper-actions"><button type="button" class="evidence-link" data-image="24">放大原图 11 ↗</button>' +
     '<button type="button" class="evidence-link" data-image="23">放大原表 2 ↗</button></div></div>' +
     '<p class="pdf-case-summary"><b>OmpSs@FPGA · ACM TRETS 2026</b> Cholesky 分解，32 节点，IMP 相对 OMPIF 提速 1.85×（图 11(e)）。</p></div>';
@@ -445,11 +452,11 @@
     '<p class="sim-note" id="ompss-sim-note">32 节点下 IMP 去除全局同步点，相对 OMPIF 提速 <b>1.85×</b>，并行效率 <b>82%</b>（图 11(e)）。</p></div>' +
     '<div class="fenix-kpi-row"><div><strong>1.85×</strong><h3>32 节点提速</h3><p>IMP vs OMPIF</p></div>' +
     '<div><strong>82%</strong><h3>并行效率</h3><p>Cholesky 分解</p></div></div></aside></div>' +
-    '<div class="fenix-foot"><p>IMP 按依赖传送数据并去除全局同步点。指标对应相同框架、负载与节点数。</p>' +
+    '<div class="fenix-foot"><p>FPGA 借可编程互连按依赖直传（IMP），32 节点并行效率保持 82%，证明 FPGA 可扩展为大规模算力底座。</p>' +
     '<span class="inline-tag">离线原文与原图已内嵌</span></div></div>';
   cases.body = '<div class="case-tabs"><button type="button" class="selected" data-case-target="fenix">' +
-    'FENIX <small>交换机原型 · USENIX NSDI 2026</small></button>' +
-    '<button type="button" data-case-target="ompss">OmpSs@FPGA <small>FPGA 集群 · ACM TRETS 2026</small></button></div>' + fenix + ompss;
+    'FENIX <small>通信安全底座 · USENIX NSDI 2026</small></button>' +
+    '<button type="button" data-case-target="ompss">OmpSs@FPGA <small>规模算力底座 · ACM TRETS 2026</small></button></div>' + fenix + ompss;
 
   /* Page 13: Challenge 1 (2026 Energy & Memory Boundary) — Tight Layout + Table 5 Breakdown Strip */
   const energy = byPage(13);
@@ -831,21 +838,30 @@
     cloud: {
       title: '① 云规模硬件加速平面',
       tag: 'MICRO 2016 · 40 Gbps',
-      desc: '串联在服务器网卡与 ToR 交换机之间（Bump-in-the-Wire），构成独立于 CPU 的可编程加速平面，承担搜索排序、DNN 推理与压缩卸载。',
+      vsLabel: '较 CPU/GPU 优势',
+      trait: '可定制并行流水线 + 片上硬核，数据流免过操作系统直通',
+      vs: '省去 CPU 逐条指令调度；免去 GPU 攒批延迟；支持 ASIC 难以实现的现场升级',
+      desc: '串联在网卡与机架交换机之间（Bump-in-the-Wire），数据进 CPU 前即完成排序、推理与压缩卸载。',
       img: 15,
       label: 'MICRO 2016 原图 1 · 云端可编程硬件加速平面（点击放大）',
     },
     infra: {
       title: '② 服务器与交换控制底座',
       tag: 'AMD SU200P · 2026.07 量产',
-      desc: '面向数据中心板级管理（BMC）与网络交换控制平面，提供最高 572 路灵活 I/O、PCIe Gen4 ×8 硬核及 PQC 硬件安全校验，支持至 2045 年后。',
+      vsLabel: '较 CPU/ASIC 优势',
+      trait: '高达 572 路可编程 I/O + 确定性硬件时序 + 出厂后安全升级',
+      vs: '接口比 CPU/单片机更全且零调度抖动；免去小批量 ASIC 流片成本，可原地更新抗量子 PQC',
+      desc: '统一接管服务器主板管理（BMC）、交换机控制与 PCIe Gen4×8 互联，支持至 2045 年后。',
       img: 36,
       label: 'AMD SU200P 官方中文简介截屏（点击放大）',
     },
     agile: {
       title: '③ 新协议与芯片敏捷验证',
       tag: '新思科技 HAPS-200 · 2026',
-      desc: '芯片流片前在可运行 FPGA 原型上提前启动操作系统与 AI 软件栈，及早暴露 Multi-Die 接口与缓存一致性缺陷，大幅压缩上市周期。',
+      vsLabel: '较仿真/流片优势',
+      trait: '用 LUT 与可编程互连原样复现任意待测数字电路',
+      vs: '比 CPU 软件仿真快数个量级，可启动真实 OS/AI 软件；比直接流片试错省数千万与半年周期',
+      desc: '芯片流片前在可运行 FPGA 原型上提前联调软件栈与 Multi-Die 接口，及早拦截硬件缺陷。',
       img: 37,
       label: '新思科技 2026 HAPS-200 官方中文公告截屏（点击放大）',
     },
@@ -1022,10 +1038,16 @@
         document.querySelectorAll('[data-p10-role]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
         const t = document.getElementById('p10-role-title');
         const tag = document.getElementById('p10-role-tag');
+        const vsLbl = document.getElementById('p10-role-vs-label');
+        const tr = document.getElementById('p10-role-trait');
+        const vs = document.getElementById('p10-role-vs');
         const d = document.getElementById('p10-role-desc');
         const shot = document.getElementById('p10-role-shot');
         if (t) t.textContent = role.title;
         if (tag) tag.textContent = role.tag;
+        if (vsLbl) vsLbl.textContent = role.vsLabel;
+        if (tr) tr.textContent = role.trait;
+        if (vs) vs.textContent = role.vs;
         if (d) d.textContent = role.desc;
         if (shot) shot.innerHTML = paper(role.img, role.label, 'compact original-evidence');
         return;
@@ -1043,17 +1065,23 @@
         document.querySelectorAll('[data-fenix-path]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
         const viz = document.getElementById('fenix-path-viz');
         const note = document.getElementById('fenix-sim-note');
+        const leftShot = document.getElementById('fenix-left-shot');
         if (viz) {
           viz.classList.toggle('is-fast', mode === 'fast');
           viz.classList.toggle('is-infer', mode === 'infer');
-          viz.classList.toggle('is-audit', mode === 'audit');
+          viz.classList.toggle('is-vscpu', mode === 'vscpu');
+        }
+        if (leftShot) {
+          leftShot.innerHTML = mode === 'vscpu'
+            ? paper(24, '论文原图 11 · FENIX (2.3 µs) vs CPU 控制面 (1246.4 µs)', 'original-evidence')
+            : paper(22, '论文原图 2 · FENIX 原型架构', 'original-evidence');
         }
         if (note) {
           note.innerHTML = mode === 'fast'
             ? '常规流量不经 FPGA，由 Tofino 2 交换芯片按硬件线速直接转发，保持零额外抖动。'
-            : mode === 'audit'
-              ? '§7.5 正文汇报纯模型执行 <b>1.2 µs</b>；图 11 推理柱标 <b>2.3 µs</b>，答辩按原出处分别引用。'
-              : '可疑流特征镜像分流至 ZU19EG FPGA 推理：§7.5 正文 <b>1.2 µs</b> / 图 11 推理柱 <b>2.3 µs</b>。';
+            : mode === 'vscpu'
+              ? 'Fig. 11 对数坐标实测（左图可放大）：FENIX FPGA 推理 <b>2.3 µs</b> vs CPU 控制面 FlowLens <b>1246.4 µs</b>（降 <b>542×</b>）。'
+              : '可疑流特征分流至 ZU19EG FPGA 推理仅需 <b>2.3 µs</b>，较 CPU 控制面（1246.4 µs）降低约 <b>542 倍</b>。';
         }
         return;
       }

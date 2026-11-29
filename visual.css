@@ -649,15 +649,15 @@
   box-shadow: 0 3px 10px #15426030;
 }
 
-/* Page 10: Turing Award CPU Slowdown + 3 Interactive FPGA Pillars */
-.p10-role-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 24px; }
+/* Page 10: Turing Award CPU Slowdown + Trait->Advantage Bridge + 3 Interactive Pillars */
+.p10-role-layout { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr); gap: 22px; }
 .evidence-update .live-chip-badge { color: #a9e6f4; font-size: 13px; }
 .evidence-update .live-chip-badge.warn-badge { background: #9a3345; color: #fff4f6; }
-.p10-left-card { grid-template-rows: auto auto minmax(0, 1fr) !important; gap: 12px !important; padding: 18px 22px !important; }
-.p10-right-card { grid-template-rows: auto auto auto minmax(0, 1fr) !important; gap: 10px !important; padding: 18px 22px !important; }
-.cpu-slowdown-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.p10-left-card { grid-template-rows: auto auto auto minmax(0, 1fr) !important; gap: 9px !important; padding: 15px 19px !important; }
+.p10-right-card { grid-template-rows: auto auto auto minmax(0, 1fr) !important; gap: 9px !important; padding: 15px 19px !important; }
+.cpu-slowdown-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
 .cpu-slowdown-strip > div {
-  padding: 8px 10px;
+  padding: 6px 8px;
   border-radius: 6px;
   background: #fff;
   border: 1px solid #cbdce7;
@@ -668,32 +668,67 @@
   border-color: #e3b4be;
   border-top-color: #9a3345;
 }
-.cpu-slowdown-strip small { display: block; font-size: 11.5px; color: #4c687c; font-weight: 600; white-space: nowrap; }
-.cpu-slowdown-strip b { display: block; margin-top: 2px; font: 700 18px var(--number); color: #123952; }
+.cpu-slowdown-strip small { display: block; font-size: 11px; color: #4c687c; font-weight: 600; white-space: nowrap; }
+.cpu-slowdown-strip b { display: block; margin-top: 2px; font: 700 17px var(--number); color: #123952; }
 .cpu-slowdown-strip > div.is-limit small { color: #7a2636; }
 .cpu-slowdown-strip > div.is-limit b { color: #9a3345; }
+.p10-vs-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 7px; }
+.p10-vs-strip > div {
+  padding: 6px 9px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid #c5d9e6;
+  border-left: 3px solid #174364;
+}
+.p10-vs-strip b { display: block; font: 700 11.5px var(--number); color: #174364; margin-bottom: 2px; }
+.p10-vs-strip span { display: block; font-size: 11.5px; line-height: 1.32; color: #36556b; font-weight: 500; }
 .spec-pills { display: flex; flex-wrap: wrap; gap: 7px; }
 .spec-pills button {
-  padding: 6px 12px;
+  padding: 5px 11px;
   border: 1px solid #b6ccda;
   border-radius: 5px;
   background: #fff;
   color: #1c445c;
-  font-size: 14px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
   transition: all .18s;
 }
 .spec-pills button:hover { background: #e3f2ef; border-color: #166b59; }
 .spec-pills button[aria-pressed="true"] { background: #166b59; border-color: #166b59; color: #fff; box-shadow: 0 3px 10px #166b5930; }
+.p10-causal-box { display: grid; gap: 6px; }
+.causal-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 !important;
+  padding: 6px 10px;
+  border-radius: 5px;
+  background: #ffffff;
+  border: 1px solid #cadce8;
+  font-size: 13px !important;
+  line-height: 1.35 !important;
+}
+.causal-row b {
+  flex: none;
+  padding: 1px 7px;
+  border-radius: 4px;
+  background: #174364;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.causal-row.is-vs b { background: #166b59; }
+.causal-row span { color: #173b54; font-size: 13px; font-weight: 600; }
 .p10-role-desc {
   margin: 0 !important;
-  font-size: 15px !important;
-  line-height: 1.45 !important;
+  font-size: 13.5px !important;
+  line-height: 1.38 !important;
   color: #2b4a60 !important;
-  padding: 9px 13px;
-  border-radius: 6px;
-  background: #fff;
+  padding: 7px 11px;
+  border-radius: 5px;
+  background: #f6fafc;
   border-left: 3px solid #166b59;
 }
 .p10-role-shot { min-height: 0; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr); }
@@ -918,12 +953,14 @@
 .fenix-path-viz.is-fast .pnode.fpga { background: #eef4f7; border-color: #acc0cd; color: #6c8596; }
 .fenix-path-viz.is-fast .branch-elbow { color: #7a93a3; }
 .fenix-path-viz.is-infer .pnode.fpga { background: #166b59; border-color: #166b59; color: #ffffff; box-shadow: 0 3px 10px #166b5928; }
+.fenix-left-shot { height: 100%; min-height: 0; display: grid; grid-template-rows: minmax(0, 1fr); }
 .fenix-audit-wrap { display: none; gap: 10px; }
-.fenix-path-viz.is-audit .fenix-topo-wrap { display: none; }
-.fenix-path-viz.is-audit .fenix-audit-wrap { display: grid; padding: 6px 2px; }
-.audit-row { display: grid; grid-template-columns: 162px minmax(0, 1fr) 54px; align-items: center; gap: 8px; font-size: 13px; color: #14364f; font-weight: 600; }
+.fenix-path-viz.is-vscpu .fenix-topo-wrap { display: none; }
+.fenix-path-viz.is-vscpu .fenix-audit-wrap { display: grid; padding: 6px 2px; }
+.audit-row { display: grid; grid-template-columns: 162px minmax(0, 1fr) 72px; align-items: center; gap: 8px; font-size: 13px; color: #14364f; font-weight: 600; }
+.audit-row b { text-align: right; white-space: nowrap; }
 .audit-track { height: 15px; border-radius: 4px; background: #ffffff; border: 1px solid #acc1cf; overflow: hidden; }
-.audit-track i { display: block; height: 100%; background: #174364; }
+.audit-track i { display: block; height: 100%; background: #648299; }
 .audit-track i.is-full { background: #166b59; }
 .sim-note { margin: 2px 0 0 !important; font-size: 13.5px !important; color: #2e4f65 !important; line-height: 1.4 !important; }
 .sim-note b { color: #123e5e; }
