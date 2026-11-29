@@ -236,35 +236,34 @@
     '<div class="radar-panel">' + paper('f3', '计算架构的分工与取舍') +
     '<p class="figure-note">定性架构比较。实际选型须按同一工作负载测试吞吐、时延和能效。</p></div></div>';
 
-  /* Page 10: Industry Restructuring & Supply — Interactive Equity Donut + SU200P Spec Explorer */
+  /* Page 10: Strategic Role in Information Industry — Turing Award Curve (c19) + 3 Interactive Pillars with Linked Authoritative Evidence */
   const industry = byPage(10);
-  industry.title = '从企业重组到器件供给';
-  industry.short = '产业布局与量产公告';
-  industry.subtitle = '把 2025 年 Altera 控制权变更与 2026 年 AMD 器件量产放在同一产业链中观察。';
-  industry.citation = '已离线内嵌 Intel Form 8-K 原文与 AMD SU200P 中文简介截屏；统一来源见第 20 页。';
-  industry.body = '<div class="industry-layout">' +
-    '<section class="evidence-update industry-product has-shot interactive-card">' +
-    '<div class="card-head-row"><div><span>Intel Form 8-K · 2025 年 9 月</span><h2>Silver Lake × Altera</h2></div>' +
-    '<div class="mini-pills" role="group" aria-label="切换股权方"><button type="button" data-p10-equity="sl" aria-pressed="true">Silver Lake 51%</button><button type="button" data-p10-equity="intel" aria-pressed="false">Intel 49%</button></div></div>' +
-    '<div class="equity-visual"><svg class="equity-donut" viewBox="0 0 120 120" aria-hidden="true">' +
-    '<circle class="donut-bg" cx="60" cy="60" r="44"/>' +
-    '<circle class="donut-seg seg-intel" cx="60" cy="60" r="44" stroke-dasharray="135.5 276.5" stroke-dashoffset="-141"/>' +
-    '<circle class="donut-seg seg-sl active" cx="60" cy="60" r="44" stroke-dasharray="141 276.5" stroke-dashoffset="0"/>' +
-    '<text x="60" y="57" class="donut-val" id="p10-donut-val">51%</text>' +
-    '<text x="60" y="73" class="donut-sub" id="p10-donut-sub">控股方</text></svg>' +
-    '<div class="equity-readout" id="p10-equity-text"><b>Silver Lake 取得 51% 控股权</b><p>2025-09-12 完成交割（约 33 亿美元股权估值），Altera 独立组织器件路线与工具生态。</p></div></div>' +
-    paper(35, 'Intel SEC Form 8-K Item 2.01 原文截屏', 'compact original-evidence') + '</section>' +
-    '<section class="evidence-update industry-product has-shot interactive-card">' +
-    '<div class="card-head-row"><div><span>AMD 官方公告 · 2026 年 6 月</span><h2>Spartan UltraScale+ SU200P</h2></div>' +
-    '<span class="live-chip-badge">16nm · 2026.07 量产</span></div>' +
-    '<div class="spec-explorer"><div class="spec-pills" role="group" aria-label="查看 SU200P 关键规格">' +
-    '<button type="button" data-p10-spec="io" aria-pressed="true">572 路 I/O</button>' +
-    '<button type="button" data-p10-spec="pcie" aria-pressed="false">PCIe Gen4 ×8</button>' +
-    '<button type="button" data-p10-spec="lut" aria-pressed="false">218k 逻辑单元</button>' +
-    '<button type="button" data-p10-spec="sec" aria-pressed="false">PQC 安全</button></div>' +
-    '<div class="spec-meter"><div class="spec-bar-track"><i id="p10-spec-bar" style="width:92%"></i></div>' +
-    '<p id="p10-spec-desc"><b>最高 572 路 1.0–3.3V I/O</b> · 支持 MIPI 3.2 Gb/s，直连服务器板级管理与交换控制信号。</p></div></div>' +
-    paper(36, 'AMD SU200P 官方中文简介截屏', 'compact original-evidence') + '</section></div>';
+  industry.en = 'STRATEGIC ROLE IN IT INFRASTRUCTURE';
+  industry.title = '为什么信息产业离不开 FPGA？';
+  industry.short = '算力、连接与迭代三大作用';
+  industry.subtitle = '通用处理器年增速放缓至 3%，FPGA 以定制算力、基础设施连接底座与敏捷验证补齐关键拼图。';
+  industry.citation = '已离线内嵌 Hennessy & Patterson（CACM 2019 图 6）、Caulfield 等（MICRO 2016 图 1）及 2026 官方截屏；链接见第 20 页。';
+  industry.body = '<div class="industry-layout p10-role-layout">' +
+    '<section class="evidence-update industry-product has-shot interactive-card p10-left-card">' +
+    '<div class="card-head-row"><div><span>Hennessy &amp; Patterson · CACM 2019（图灵奖得主）</span><h2>通用 CPU 红利见顶</h2></div>' +
+    '<span class="live-chip-badge warn-badge">年增速降至 3%</span></div>' +
+    '<div class="cpu-slowdown-strip">' +
+    '<div><small>RISC 黄金期</small><b>52%/年</b></div>' +
+    '<div><small>多核扩展期</small><b>23%/年</b></div>' +
+    '<div><small>阿姆达尔受限</small><b>12%/年</b></div>' +
+    '<div class="is-limit"><small>End of the Line</small><b>3%/年</b></div></div>' +
+    paper(19, 'CACM 2019 原图 6 · 40 年处理器性能曲线（SPECintCPU）', 'compact original-evidence') + '</section>' +
+    '<section class="evidence-update industry-product has-shot interactive-card p10-right-card">' +
+    '<div class="card-head-row"><div><span>信息产业三大支柱角色 · 点击切换实证</span><h2 id="p10-role-title">① 云规模硬件加速平面</h2></div>' +
+    '<span class="live-chip-badge" id="p10-role-tag">MICRO 2016 · 40 Gbps</span></div>' +
+    '<div class="spec-pills p10-role-pills" role="group" aria-label="切换 FPGA 产业角色">' +
+    '<button type="button" data-p10-role="cloud" aria-pressed="true">① 定制算力与云网加速</button>' +
+    '<button type="button" data-p10-role="infra" aria-pressed="false">② 服务器与交换控制底座</button>' +
+    '<button type="button" data-p10-role="agile" aria-pressed="false">③ 新协议与芯片敏捷验证</button></div>' +
+    '<p class="p10-role-desc" id="p10-role-desc">串联在服务器网卡与 ToR 交换机之间（Bump-in-the-Wire），构成独立于 CPU 的可编程加速平面，承担搜索排序、DNN 推理与压缩卸载。</p>' +
+    '<div class="p10-role-shot" id="p10-role-shot">' +
+    paper(15, 'MICRO 2016 原图 1 · 云端可编程硬件加速平面（点击放大）', 'compact original-evidence') +
+    '</div></section></div>';
 
   /* Page 11: Application Landscape — Interactive Pipeline Pulse + Live Telemetry + Paired Screenshot */
   const scenarios = {
@@ -586,7 +585,8 @@
       ['R04', 'Freeman (1989) FPGA 奠基专利'],
       ['R01', 'Trimberger (2015) FPGA 三个时代'],
       ['R02', 'Kuon & Rose (2007) FPGA/ASIC 差距'],
-      ['R03', 'Putnam 等 (2014) Catapult 环网'],
+      ['S5-08', 'Hennessy & Patterson (CACM 2019)'],
+      ['S3-04', 'Caulfield 等 (MICRO 2016) 云加速平面'],
       ['S1-07', '国务院 (2014/2020) 集成电路纲要'],
     ]],
     ['国内外产业进展（2021–2026）', [
@@ -689,11 +689,28 @@
   }
 
   /* Interactive handlers for Chapter 3-5 custom micro-labs */
-  const p10Specs = {
-    io: { w: 92, html: '<b>最高 572 路 1.0–3.3V I/O</b> · 支持 MIPI 3.2 Gb/s，直连服务器板级管理与交换控制信号。' },
-    pcie: { w: 82, html: '<b>PCIe Gen4 ×8 硬核 IP</b> · 直接对接主机或加速卡，省去软逻辑高速协议栈开销。' },
-    lut: { w: 76, html: '<b>218,000 系统逻辑单元</b> · 6.8 Mb BRAM + 18.0 Mb UltraRAM，16nm FinFET 成本优化。' },
-    sec: { w: 88, html: '<b>PQC CNSA 2.0 硬件安全</b> · 集成后量子密码启动校验，官方生命周期承诺至 2045 年以后。' },
+  const p10Roles = {
+    cloud: {
+      title: '① 云规模硬件加速平面',
+      tag: 'MICRO 2016 · 40 Gbps',
+      desc: '串联在服务器网卡与 ToR 交换机之间（Bump-in-the-Wire），构成独立于 CPU 的可编程加速平面，承担搜索排序、DNN 推理与压缩卸载。',
+      img: 15,
+      label: 'MICRO 2016 原图 1 · 云端可编程硬件加速平面（点击放大）',
+    },
+    infra: {
+      title: '② 服务器与交换控制底座',
+      tag: 'AMD SU200P · 2026.07 量产',
+      desc: '面向数据中心板级管理（BMC）与网络交换控制平面，提供最高 572 路灵活 I/O、PCIe Gen4 ×8 硬核及 PQC 硬件安全校验，支持至 2045 年后。',
+      img: 36,
+      label: 'AMD SU200P 官方中文简介截屏（点击放大）',
+    },
+    agile: {
+      title: '③ 新协议与芯片敏捷验证',
+      tag: '新思科技 HAPS-200 · 2026',
+      desc: '芯片流片前在可运行 FPGA 原型上提前启动操作系统与 AI 软件栈，及早暴露 Multi-Die 接口与缓存一致性缺陷，大幅压缩上市周期。',
+      img: 37,
+      label: '新思科技 2026 HAPS-200 官方中文公告截屏（点击放大）',
+    },
   };
   const p12Ompss = {
     '8':  { imp: 54, omp: 42, iv: '1.28×', ov: '1.00×', note: '8 节点规模下通信开销尚小，IMP 相对 OMPIF 提速约 <b>1.28×</b>，两种方式均接近线性扩展。' },
@@ -776,29 +793,18 @@
         publish();
         return;
       }
-      if (button.dataset.p10Equity) {
-        const isSl = button.dataset.p10Equity === 'sl';
-        document.querySelectorAll('[data-p10-equity]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-        document.querySelector('.seg-sl')?.classList.toggle('active', isSl);
-        document.querySelector('.seg-intel')?.classList.toggle('active', !isSl);
-        const val = document.getElementById('p10-donut-val');
-        const sub = document.getElementById('p10-donut-sub');
-        const txt = document.getElementById('p10-equity-text');
-        if (val) val.textContent = isSl ? '51%' : '49%';
-        if (sub) sub.textContent = isSl ? '控股方' : '保留股权';
-        if (txt) txt.innerHTML = isSl
-          ? '<b>Silver Lake 取得 51% 控股权</b><p>2025-09-12 完成交割（约 33 亿美元股权估值），Altera 独立组织器件路线与工具生态。</p>'
-          : '<b>Intel 保留 49% 少数股权</b><p>交割后 Intel 剥离并表，改为权益法核算，Altera 以独立公司形态推进 Agilex 2X 路线图。</p>';
-        return;
-      }
-      if (button.dataset.p10Spec) {
-        const info = p10Specs[button.dataset.p10Spec];
-        if (!info) return;
-        document.querySelectorAll('[data-p10-spec]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
-        const bar = document.getElementById('p10-spec-bar');
-        const desc = document.getElementById('p10-spec-desc');
-        if (bar) bar.style.width = info.w + '%';
-        if (desc) desc.innerHTML = info.html;
+      if (button.dataset.p10Role) {
+        const role = p10Roles[button.dataset.p10Role];
+        if (!role) return;
+        document.querySelectorAll('[data-p10-role]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
+        const t = document.getElementById('p10-role-title');
+        const tag = document.getElementById('p10-role-tag');
+        const d = document.getElementById('p10-role-desc');
+        const shot = document.getElementById('p10-role-shot');
+        if (t) t.textContent = role.title;
+        if (tag) tag.textContent = role.tag;
+        if (d) d.textContent = role.desc;
+        if (shot) shot.innerHTML = paper(role.img, role.label, 'compact original-evidence');
         return;
       }
       if (button.dataset.triggerPulse) {
