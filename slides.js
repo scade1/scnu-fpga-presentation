@@ -41,6 +41,8 @@
     ['UCIe 3.0 · 官方规范要点', 'N26-11', 'UCIe Consortium（2025-08）：UCIe 3.0 新增 48 GT/s 与 64 GT/s 数据率'],
     ['HeiChips 2025 · FABulous eFPGA 版图', 'N26-18', 'HeiChips 2025 Tapeout（IHP SG13G2）：片上中央 FABulous eFPGA 与用户模块互连'],
     ['VTR 9 / VPR · FPGA 布局布线可视化', 'N26-17', 'VTR 9 官方文档 Fig. 1.2：开源布局布线与逻辑块互连通道可视化'],
+    ['SPAC · 多场景定制优化对照（表 II）', 'N26-07', 'Li 等 · IEEE FCCM 2026 · Table II（第 8 页）：HFT 高频交易定制延迟 64 ns vs 固定基线 103.9 ns（降 38.4%）'],
+    ['复旦微电 · 2026 半年报风险因素原文', 'N26-03', '复旦微电 2026 半年报第 22–23 页：半年研发 5.89 亿元（26.45%）、保供存货 25.36 亿元、外部管制下供应链重构与适配周期压力'],
   ].map((e, i) => ({id: i + 1, title: e[0], ref: e[1], caption: e[2], src: `assets/evidence/c${String(i + 1).padStart(2, '0')}.png`}));
   const figureTitles = ['IC 与 FPGA 发展历程全景时间轴', 'FPGA 微观硬件架构解析', '四类计算架构的五维定性对照', 'FPGA 产业应用矩阵', '技术与产业挑战双维模型', '后摩尔时代 FPGA 演化路径'];
   const figures = figureTitles.map((title, i) => ({id: `f${i + 1}`, title, src: `assets/figures/f${String(i + 1).padStart(2, '0')}.png`, caption: '架构与机制示意。'}));
@@ -56,7 +58,7 @@
     {
       chapter: 0, section: '开篇', en: 'RECONFIGURABLE COMPUTING', title: '集成电路 · 信息产业的基石', short: '可重构的基石', dark: true, cover: true,
       citation: '', duration: 40,
-      body: `<div class="cover-brand"><img src="assets/brand/scnu_logo_transparent.png" alt="华南师范大学校徽"><div><strong>华南师范大学</strong><small>电子科学与工程学院（微电子学院）</small></div></div><div class="cover-copy"><span class="eyebrow">INTEGRATED CIRCUITS × FPGA</span><h1>集成电路<span>信息产业的基石</span></h1><p class="cover-subtitle">以 FPGA 为例<br>从芯片集成到产业系统</p><p class="cover-detail"><span class="line"></span><span>逻辑与互连</span><span>系统与产业</span></p></div>${chip}<div class="cover-motto">艰苦奋斗 · 严谨治学 · 求实创新 · 为人师表</div>`,
+      body: `<div class="cover-brand"><img src="assets/brand/scnu_logo_full.png" alt="华南师范大学"><div class="cover-dept"><small>电子科学与工程学院（微电子学院）</small></div></div><div class="cover-copy"><span class="eyebrow">INTEGRATED CIRCUITS × FPGA</span><h1>集成电路<span>信息产业的基石</span></h1><p class="cover-subtitle">以 FPGA 为例<br>从芯片集成到产业系统</p><p class="cover-detail"><span class="line"></span><span>逻辑与互连</span><span>系统与产业</span></p></div>${chip}<div class="cover-motto">艰苦奋斗 · 严谨治学 · 求实创新 · 为人师表</div>`,
     },
     {
       chapter: 0, section: '研究路径', en: 'RESEARCH FRAMEWORK', title: '沿五个维度，理解可重构集成电路', short: '五段式论述路径',
@@ -69,12 +71,6 @@
       subtitle: '从单一半导体基底到平面工艺，制造能力推动信息系统规模扩张。', duration: 60,
       citation: '[S1-01] Kilby, US 3,138,743（申请 1959，授权 1964）. [S1-02] Noyce, US 2,981,877（1961）. [S1-03] Moore, 1965. [S1-04] Dennard et al., JSSC, 1974.',
       body: `<div class="split-wide"><div class="stack"><div class="milestones"><div class="milestone"><span class="year">1959</span><h3>单基底集成</h3><p>Kilby 申请专利<br>有源与无源器件集成于半导体</p></div><div class="milestone"><span class="year">1961</span><h3>平面工艺与互连</h3><p>Noyce 专利获批<br>绝缘层与金属引线支持量产</p></div><div class="milestone"><span class="year">1965</span><h3>摩尔的规模预测</h3><p>最初预测最低成本对应的<br>元件数约每年翻倍</p></div><div class="milestone"><span class="year">1974</span><h3>恒电场缩放</h3><p>尺寸、电压同步缩放<br>理想条件下维持功率密度</p></div></div><div class="callout">器件密度与互连工艺，构成信息处理能力持续增长的物理基础。</div></div><div class="patent-pair">${paper(8,'Kilby · US 3,138,743')}${paper(9,'Noyce · US 2,981,877')}</div></div>`,
-    },
-    {
-      chapter: 1, section: '国内外发展历程', en: 'THE PROGRAMMABLE BREAKTHROUGH', title: 'FPGA 将“出厂后可配置”引入集成电路', short: 'FPGA 的诞生',
-      subtitle: '配置存储位控制逻辑函数与互连拓扑，同一颗器件支持不同硬件实现。', duration: 55,
-      citation: '[R04] Freeman R H. Configurable electrical circuit… US 4,870,302, 1989（优先权 1984）. XC2064 产品历史节点见 Carter et al., CICC, 1986.',
-      body: `<div class="two-column"><div class="stack"><div><span class="eyebrow">XILINX XC2064</span><div class="year-hero">1985</div><p class="lead" style="margin-top:16px">首款商用 FPGA<br><span class="highlight">可编程逻辑 + 可编程互连</span></p></div><div class="xc-specs"><div class="stat"><strong>64</strong><span>CLB 可配置逻辑块</span></div><div class="stat"><strong>2 μm</strong><span>CMOS 工艺</span></div><div class="stat"><strong>≈1,000</strong><span>等效逻辑门</span></div></div><div class="callout">Bitstream → SRAM 配置位 → 逻辑功能 / 连接关系</div><p class="fine">1984 年专利优先权 → 1985 年商用器件 → 1989 年专利授权</p></div><div class="patent-pair">${paper(6,'Freeman · 专利首页')}${paper(7,'可配置逻辑与互连 · 专利附图')}</div></div>`,
     },
     {
       chapter: 1, section: '国内外发展历程', en: 'THREE AGES OF FPGAS', title: '从胶水逻辑到片上系统，规模与经济性共同演进', short: '三个时代与经济性',
@@ -93,6 +89,12 @@
       subtitle: 'K 输入 LUT 以 2ᴷ 个配置位编码布尔函数，逻辑块通过 CB / SB 互连。', duration: 70,
       citation: '[S2-01] Boutros A, Betz V. IEEE Circuits and Systems Magazine, 2021, 21(2): 4–29. [S2-03] Ahmed E, Rose J. IEEE TVLSI, 2004. 可配置逻辑与互连为架构示意。',
       body: `<div class="split-narrow"><div class="stack"><div class="lut-demo"><span class="eyebrow">2-INPUT LUT · 交互示例</span><div class="logic-choices"><button data-logic="xor" class="selected">XOR</button><button data-logic="and">AND</button><button data-logic="or">OR</button></div><div class="lut-controls"><button class="bit-button" data-bit="0" aria-label="切换输入 A">0</button><button class="bit-button" data-bit="1" aria-label="切换输入 B">0</button><span class="lut-address">A B →</span><output class="lut-result" id="lut-output">0</output></div><p class="lut-formula" id="lut-formula">配置内容 0 1 1 0 · 输出 Y = A ⊕ B</p></div>${point('01','LUT / 触发器','组合函数与寄存器形成可流水化逻辑。')}${point('02','连接盒 / 开关盒','配置位选择逻辑引脚与布线通道的连接。')}${point('03','专用进位链','缩短算术运算路径，减少通用布线开销。')}</div><div class="architecture-figure">${paper('f2','可配置逻辑与互连')}<button class="evidence-link" data-image="11">Boutros 与 Betz 的 FPGA 架构图 ↗</button></div></div>`,
+    },
+    {
+      chapter: 2, section: '技术特点', en: 'THE PROGRAMMABLE BREAKTHROUGH', title: 'FPGA 将“出厂后可配置”引入集成电路', short: 'FPGA 的诞生',
+      subtitle: '配置存储位控制逻辑函数与互连拓扑，同一颗器件支持不同硬件实现。', duration: 55,
+      citation: '[R04] Freeman R H. Configurable electrical circuit… US 4,870,302, 1989（优先权 1984）. XC2064 产品历史节点见 Carter et al., CICC, 1986.',
+      body: `<div class="two-column"><div class="stack"><div><span class="eyebrow">XILINX XC2064</span><div class="year-hero">1985</div><p class="lead" style="margin-top:16px">首款商用 FPGA<br><span class="highlight">可编程逻辑 + 可编程互连</span></p></div><div class="xc-specs"><div class="stat"><strong>64</strong><span>CLB 可配置逻辑块</span></div><div class="stat"><strong>2 μm</strong><span>CMOS 工艺</span></div><div class="stat"><strong>≈1,000</strong><span>等效逻辑门</span></div></div><div class="callout">Bitstream → SRAM 配置位 → 逻辑功能 / 连接关系</div><p class="fine">1984 年专利优先权 → 1985 年商用器件 → 1989 年专利授权</p></div><div class="patent-pair">${paper(6,'Freeman · 专利首页')}${paper(7,'可配置逻辑与互连 · 专利附图')}</div></div>`,
     },
     {
       chapter: 2, section: '技术特点', en: 'THE COST OF PROGRAMMABILITY', title: '可编程能力，伴随可测量的面积、延迟与功耗开销', short: 'FPGA / ASIC 定量代价',
@@ -164,7 +166,7 @@
       chapter: 6, section: '结论', en: 'A RECONFIGURABLE FOUNDATION', title: '信息产业基石的可重构维度', short: '五维结论', dark: true, duration: 60,
       subtitle: '以 FPGA 为样本，连接集成电路的物理实现、系统能力与产业演进。',
       citation: '核心证据回溯 · Trimberger, 2015 / Kuon & Rose, 2007 / Putnam et al., 2014 / Fowers et al., 2018 / Hennessy & Patterson, 2019.',
-      body: `<img class="conclusion-brand" src="assets/brand/scnu_logo_transparent.png" alt=""><h2 class="conclusion-title">集成电路提供物理承载<br><em>FPGA 提供出厂后的硬件适应能力</em></h2><div class="conclusion-grid">${[['01','发展历程','从逻辑阵列走向<br>异构系统级平台'],['02','技术特点','以面积与功耗开销<br>换取可配置数据通路'],['03','产业作用','以产业实测检验<br>吞吐与时延收益'],['04','现实挑战','能耗、EDA 与供应链<br>共同约束系统能力'],['05','未来趋势','异构、芯粒与开放工具<br>支持场景驱动创新']].map(x=>`<div class="conclusion-item"><div class="chapter-id">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>`,
+      body: `<img class="conclusion-brand" src="assets/brand/scnu_logo_full.png" alt=""><h2 class="conclusion-title">集成电路提供物理承载<br><em>FPGA 提供出厂后的硬件适应能力</em></h2><div class="conclusion-grid">${[['01','发展历程','从逻辑阵列走向<br>异构系统级平台'],['02','技术特点','以面积与功耗开销<br>换取可配置数据通路'],['03','产业作用','以产业实测检验<br>吞吐与时延收益'],['04','现实挑战','能耗、EDA 与供应链<br>共同约束系统能力'],['05','未来趋势','异构、芯粒与开放工具<br>支持场景驱动创新']].map(x=>`<div class="conclusion-item"><div class="chapter-id">${x[0]}</div><h3>${x[1]}</h3><p>${x[2]}</p></div>`).join('')}</div>`,
     },
     {
       chapter: 6, section: '参考文献', en: 'SELECTED REFERENCES', title: '主要参考文献与原始证据索引', short: '参考文献与致谢',

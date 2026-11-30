@@ -370,13 +370,13 @@
 .feature-timeline p { margin-top: 9px; font-size: 22px; }
 .feature-timeline .recent-date { font-size: 31px; }
 
-[data-slide="4"] .stack { gap: 13px; }
-[data-slide="4"] .year-hero { font-size: 73px; }
-[data-slide="4"] .xc-specs { margin: 0; }
-[data-slide="4"] .configuration-update { padding: 13px 18px; }
-[data-slide="4"] .configuration-update h2 { font-size: 22px; margin: 4px 0; }
-[data-slide="4"] .configuration-update span, [data-slide="4"] .configuration-update p { font-size: 16px; }
-[data-slide="4"] .configuration-update button { margin-top: 5px; }
+[data-slide="7"] .stack { gap: 13px; }
+[data-slide="7"] .year-hero { font-size: 73px; }
+[data-slide="7"] .xc-specs { margin: 0; }
+[data-slide="7"] .configuration-update { padding: 13px 18px; }
+[data-slide="7"] .configuration-update h2 { font-size: 22px; margin: 4px 0; }
+[data-slide="7"] .configuration-update span, [data-slide="7"] .configuration-update p { font-size: 16px; }
+[data-slide="7"] .configuration-update button { margin-top: 5px; }
 
 .benchmark-recent { grid-template-rows: auto minmax(0, 1fr) auto; padding-top: 0; }
 .benchmark-reading { padding: 16px 20px; }
@@ -1266,8 +1266,11 @@
   color: #10293f;
 }
 [data-slide="1"].slide.cover::after { content: none; }
+[data-slide="1"] .cover-brand { gap: 18px; }
+[data-slide="1"] .cover-brand img { height: 58px; width: auto; max-width: 240px; object-fit: contain; display: block; }
+[data-slide="1"] .cover-brand .cover-dept { border-left: 1.5px solid #c2d1dc; padding-left: 16px; display: flex; align-items: center; min-height: 36px; }
 [data-slide="1"] .cover-brand strong { color: #10293f; font-weight: 700; }
-[data-slide="1"] .cover-brand small { color: #4d697d; }
+[data-slide="1"] .cover-brand small { color: #36546a; font-size: 16px; font-weight: 600; letter-spacing: 1px; margin: 0; }
 [data-slide="1"] .cover-copy { top: 205px; }
 [data-slide="1"] .cover-copy .eyebrow { color: #176781; font-weight: 700; }
 [data-slide="1"] .cover-copy h1 { color: #10293f; text-shadow: none; font-weight: 700; }

@@ -23,8 +23,8 @@
   });
 
   const chapters = [
-    ['国内外历程', '历史演进与国内外进展', '03–06', 3],
-    ['技术特点', '从电路机制到实现代价', '07–09', 7],
+    ['国内外历程', '历史演进与国内外进展', '03–05', 3],
+    ['技术特点', '从电路机制到实现代价', '06–09', 6],
     ['产业作用', '从硬件能力到业务指标', '10–12', 10],
     ['现实挑战', '2025–2026 功耗、工具与供应链', '13–15', 13],
     ['未来趋势', '2025–2026 异构、芯粒与开放工具', '16–18', 16],
@@ -69,7 +69,7 @@
     if (r >= 2 && r <= 5 && c >= 2 && c <= 5) cls.push('is-cfgB');
     return `<button type="button" class="${cls.join(' ')}" data-p01-tile="${kind}" data-p01-pos="(${r},${c})" aria-label="硅片单元 (${r},${c}) ${label}">${label}</button>`;
   }).join('');
-  coverSlide.body = '<div class="cover-brand"><img src="assets/brand/scnu_logo_transparent.png" alt="华南师范大学校徽"><div><strong>华南师范大学</strong><small>电子科学与工程学院（微电子学院）</small></div></div>' +
+  coverSlide.body = '<div class="cover-brand"><img src="assets/brand/scnu_logo_full.png" alt="华南师范大学"><div class="cover-dept"><small>电子科学与工程学院（微电子学院）</small></div></div>' +
     '<div class="cover-copy"><span class="eyebrow">INTEGRATED CIRCUITS × FPGA</span><h1>集成电路<span>信息产业的基石</span></h1>' +
     '<p class="cover-subtitle">以 FPGA 为例<br>从芯片集成到产业系统</p>' +
     '<p class="cover-detail"><span class="line"></span><span>逻辑与互连</span><span>系统与产业</span></p></div>' +
@@ -157,23 +157,8 @@
     ].map(([id, title]) => '<button type="button" class="evidence-link" data-image="' + id +
       '">' + escape(title) + ' ↗</button>').join('') + '</div></div>';
 
-  /* Page 4: Reconfigurability + Direct AMD DS950 CLB screenshot (c29) + Freeman patent (c07) */
-  const configuration = byPage(4);
-  configuration.title = '出厂后可配置：同一个 LUT，怎样实现不同电路？';
-  configuration.short = '从早期 FPGA 到当代 LUT';
-  configuration.subtitle = '2026 年 Versal 手册给出两种 LUT 配置方式，功能由写入的配置位决定。';
-  configuration.citation = '已离线内嵌 AMD DS950（2026-11）第 32 页原文与 Freeman 专利附图；统一来源见第 20 页。';
-  configuration.body = '<div class="configuration-layout"><section class="evidence-update configuration-main has-shot">' +
-    '<div><span>AMD DS950 · 2026 年 11 月版</span><h2>同一个 LUT 的两种工作方式</h2></div>' +
-    '<div class="lut-modes"><div><b>1 × 6 输入</b><p>实现一个六输入逻辑函数，输出一路结果。</p></div>' +
-    '<div><b>2 × 5 输入</b><p>实现两个五输入逻辑函数，共享输入，各自输出。</p></div></div>' +
-    paper(29, 'AMD DS950 第 32 页 · CLB 与 LUT 原文截屏', 'compact original-evidence') + '</section>' +
-    '<div class="history-context">' +
-    '<h2>历史源头（1984–1985）</h2><p>早期 XC2064 已通过配置位选择逻辑函数与连线，这一思想延续到当代器件。</p>' +
-    paper(7, 'Freeman 专利原图 · 可配置单元') + '</div></div>';
-
-  /* Page 5: International FPGA Development — Full History (1984-2022) + Recent (2025-2026) with direct screenshots */
-  const abroad = byPage(5);
+  /* Page 4: International FPGA Development — Full History (1984-2022) + Recent (2025-2026) with direct screenshots */
+  const abroad = byPage(4);
   abroad.en = 'GLOBAL FPGA HISTORY & DEVELOPMENTS';
   abroad.title = '国际发展历程：从三个时代到芯粒与片上网络';
   abroad.short = '国际发展历程（1984–2026）';
@@ -204,8 +189,8 @@
     paper(32, 'Agilex 27 中文报道', 'compact original-evidence') +
     '</div></section></div>';
 
-  /* Page 6: Domestic FPGA Development — Full History (2014-2024) + Recent (2026) with direct screenshots */
-  const domestic = byPage(6);
+  /* Page 5: Domestic FPGA Development — Full History (2014-2024) + Recent (2026) with direct screenshots */
+  const domestic = byPage(5);
   domestic.en = 'CHINA’S FPGA HISTORY & DEVELOPMENTS';
   domestic.title = '中国发展历程：从政策布局到高端器件验证';
   domestic.short = '中国发展历程（2014–2026）';
@@ -235,12 +220,27 @@
     paper(33, '安路官网动态截屏', 'compact original-evidence') +
     '</div></section></div>';
 
-  /* Page 7: Interactive 2-input LUT */
-  byPage(7).subtitle = '输入是地址，配置位决定输出。用双输入教学模型理解当代器件手册中的 LUT。';
-  byPage(7).citation = '本页为双输入教学模型；当代 LUT 规格见第 4 页 DS950 原文截屏，统一来源见第 20 页。';
-  byPage(7).body = byPage(7).body
+  /* Page 6: Interactive 2-input LUT */
+  byPage(6).subtitle = '输入是地址，配置位决定输出。先用双输入教学模型看懂 LUT 查表原理。';
+  byPage(6).citation = '本页为双输入教学模型；当代 LUT 规格见第 7 页 DS950 原文截屏，统一来源见第 20 页。';
+  byPage(6).body = byPage(6).body
     .replace('<span class="lut-address">A B →</span>', '<span class="lut-address">地址选择</span><span class="lut-signal" aria-hidden="true"></span>')
     .replace('<p class="lut-formula"', '<div class="truth-cells" aria-label="当前函数的查找表"></div><p class="lut-formula"');
+
+  /* Page 7: Reconfigurability + Direct AMD DS950 CLB screenshot (c29) + Freeman patent (c07) */
+  const configuration = byPage(7);
+  configuration.title = '出厂后可配置：同一个 LUT，怎样实现不同电路？';
+  configuration.short = '从早期 FPGA 到当代 LUT';
+  configuration.subtitle = '2026 年 Versal 手册给出两种 LUT 配置方式，功能由写入的配置位决定。';
+  configuration.citation = '已离线内嵌 AMD DS950（2026-11）第 32 页原文与 Freeman 专利附图；统一来源见第 20 页。';
+  configuration.body = '<div class="configuration-layout"><section class="evidence-update configuration-main has-shot">' +
+    '<div><span>AMD DS950 · 2026 年 11 月版</span><h2>同一个 LUT 的两种工作方式</h2></div>' +
+    '<div class="lut-modes"><div><b>1 × 6 输入</b><p>实现一个六输入逻辑函数，输出一路结果。</p></div>' +
+    '<div><b>2 × 5 输入</b><p>实现两个五输入逻辑函数，共享输入，各自输出。</p></div></div>' +
+    paper(29, 'AMD DS950 第 32 页 · CLB 与 LUT 原文截屏', 'compact original-evidence') + '</section>' +
+    '<div class="history-context">' +
+    '<h2>历史源头（1984–1985）</h2><p>早期 XC2064 已通过配置位选择逻辑函数与连线，这一思想延续到当代器件。</p>' +
+    paper(7, 'Freeman 专利原图 · 可配置单元') + '</div></div>';
 
   /* Page 8: SPAC Benchmark + Original Table I (c21) */
   const benchmarks = {
@@ -347,16 +347,16 @@
       latencyBadge: '68.3 ns 空载通路', image: 21, imageLabel: 'SPAC 原表 I 截屏',
     },
     packet: {
-      stages: ['突发交易流量', '交换调度与排队', '低抖动出端口'],
+      stages: ['突发交易流量', 'HFT 定制队列与调度', '确定性低延迟出端口'],
       stageDetails: [
-        '导入具有强突发性的金融交易报文轨迹，检验瞬时微突发流量的排队承压能力。',
-        '按突发分布定制片上 BRAM 队列深度与硬件调度流水线，规避软件协议栈长尾抖动。',
-        '通过轨迹驱动的硬件感知仿真输出吞吐与排队延迟分布，支持策略迭代重综合。',
+        '导入真实高频交易公司低延迟、高突发小包轨迹（SPAC 将通用 14 B 包头精简至 2 B，256-bit 宽总线）。',
+        '按 HFT 特征在 FPGA 上搭出全查表（FullLookUp）+ 独立 N×N VOQ + 流水线轮询（RR），不跑操作系统无调度抖动。',
+        '硬件感知仿真（表 II 第 1 行）平均延迟从固定架构基线 103.9 ns 降至 64 ns，降幅达 38.4%。',
       ],
-      constraint: 'IEEE FCCM 2026 · SPAC 用具有突发性的金融交易流量轨迹做硬件感知仿真。',
-      advantage: '硬件确定性调度，微突发下零操作系统抖动，尾延迟比软件方案更稳且可随策略重配。',
-      measure: '吞吐与排队延迟 · 轨迹驱动硬件仿真结果',
-      latencyBadge: '硬件感知排队仿真', image: 21, imageLabel: 'SPAC 实验表截屏',
+      constraint: 'IEEE FCCM 2026 · SPAC 针对高频金融交易（HFT）突发小包轨迹定制交换机架构（表 II 第 1 行）。',
+      advantage: '纯硬件实体电路不跑操作系统、无线程切换抖动；并按金融小包特征精简包头与定制独立 VOQ，较固定架构延迟降 38.4%。',
+      measure: '64 ns vs 固定基线 103.9 ns（降 38.4%）· 表 II 轨迹驱动硬件仿真',
+      latencyBadge: '64 ns（较基线降 38.4%）', image: 41, imageLabel: 'SPAC 原表 II · HFT 仿真对比',
     },
     sensor: {
       stages: ['传感器图像帧', 'FPGA 卷积推理', '主机后处理输出'],
@@ -458,30 +458,30 @@
     'FENIX <small>通信安全底座 · USENIX NSDI 2026</small></button>' +
     '<button type="button" data-case-target="ompss">OmpSs@FPGA <small>规模算力底座 · ACM TRETS 2026</small></button></div>' + fenix + ompss;
 
-  /* Page 13: Challenge 1 (2026 Energy & Memory Boundary) — Tight Layout + Table 5 Breakdown Strip */
+  /* Page 13: Challenge 1 (2026 Cross-Host Control, Off-Chip Memory & System Power) */
   const energy = byPage(13);
   energy.en = '2026 CHALLENGE · POWER & MEMORY';
-  energy.title = '算力、带宽与能耗，要在同一系统中核对';
+  energy.title = '算力、访存与跨芯片协同，制约整机能效';
   energy.short = '挑战一 · 数据搬运与能耗（2026）';
-  energy.subtitle = '用 2026 年视觉原型的实测数字，交互式切换系统统计边界，看清性能与功耗口径差异。';
+  energy.subtitle = '结合 2026 年视觉原型实测，拆解 FPGA 在复杂控制外包、片外访存与整机功耗上的现实瓶颈。';
   energy.citation = '2026 年挑战案例：Electronics 2026 论文原图 11 与原表 5 已离线内嵌；统一来源见第 20 页。';
   energy.body = '<div class="industry-layout p13-tight"><section class="evidence-update industry-product interactive-card boundary-lab">' +
-    '<div class="card-head-row"><div><span>2026 视觉检测原型 · YOLOv5n</span><h2>系统边界交互核对</h2></div>' +
+    '<div class="card-head-row"><div><span>2026 视觉检测原型 · YOLOv5n</span><h2>系统瓶颈与功耗拆解</h2></div>' +
     '<span class="live-chip-badge">200 MHz FPGA + 主机</span></div>' +
-    '<div class="mini-pills boundary-tabs" role="group" aria-label="切换系统边界">' +
-    '<button type="button" data-p13-scope="chip" aria-pressed="false">① 仅看片上 FPGA</button>' +
-    '<button type="button" data-p13-scope="e2e" aria-pressed="true">② 含主机端到端</button>' +
-    '<button type="button" data-p13-scope="full" aria-pressed="false">③ 整机能效警示</button></div>' +
+    '<div class="mini-pills boundary-tabs" role="group" aria-label="切换系统瓶颈维度">' +
+    '<button type="button" data-p13-scope="chip" aria-pressed="false">① 片上算力与功耗</button>' +
+    '<button type="button" data-p13-scope="e2e" aria-pressed="true">② 跨主机协同瓶颈</button>' +
+    '<button type="button" data-p13-scope="full" aria-pressed="false">③ 访存与整机功耗</button></div>' +
     '<div class="boundary-visual">' +
-    '<div class="seg-bar-label"><span>单帧时间与功耗边界分解</span><b id="p13-headline">36.686 ms (27.2 FPS)</b></div>' +
+    '<div class="seg-bar-label"><span>单帧耗时与系统瓶颈拆解</span><b id="p13-headline">36.686 ms (27.2 FPS)</b></div>' +
     '<div class="segmented-bar" id="p13-seg-bar">' +
-    '<span class="seg-fpga" style="width:67.1%">FPGA 推理 · 67.1%</span>' +
+    '<span class="seg-fpga" style="width:67.1%">FPGA 卷积 · 67.1%</span>' +
     '<span class="seg-host" style="width:32.9%">主机 NMS · 32.9%</span></div>' +
     '<dl class="device-specs boundary-kpis">' +
-    '<div><dt id="p13-kpi-a">27.2 FPS</dt><dd id="p13-kpi-ad">端到端单帧折算（含主机后处理）</dd></div>' +
-    '<div><dt id="p13-kpi-b">8.536 W</dt><dd id="p13-kpi-bd">Vivado 估算的片上功耗</dd></div></dl>' +
-    '<div class="t5-strip"><div><span>FPGA 推理</span><b>24.617 ms</b></div><div><span>主机后处理</span><b>12.069 ms</b></div><div><span>端到端总计</span><b>36.686 ms</b></div></div>' +
-    '<p class="boundary-note" id="p13-note">两项指标边界不同：27.2 FPS 含主机耗时，8.536 W 仅估算 FPGA 片上，不含主机与板卡外存功耗。</p></div>' +
+    '<div><dt id="p13-kpi-a">32.9%</dt><dd id="p13-kpi-ad">主机 NMS 后处理占比（12.069 ms）</dd></div>' +
+    '<div><dt id="p13-kpi-b">27.2 FPS</dt><dd id="p13-kpi-bd">端到端速率（受主机协同拖累）</dd></div></dl>' +
+    '<div class="t5-strip"><div><span>FPGA 卷积</span><b>24.617 ms</b></div><div><span>主机后处理</span><b>12.069 ms</b></div><div><span>端到端总计</span><b>36.686 ms</b></div></div>' +
+    '<p class="boundary-note" id="p13-note">复杂后处理被迫外包给主机 CPU，数据跨板传输与软件筛选吃掉近三分之一帧时间，拖慢整机吞吐。</p></div>' +
     '</section><div class="energy-evidence">' +
     paper(26, '论文原图 11 · 板卡检测实验', 'original-evidence') +
     paper(27, '论文原表 5 · FPGA 与主机分段耗时', 'original-evidence') + '</div></div>';
@@ -535,26 +535,27 @@
     paper(40, 'VTR 9 / VPR · 开源布局布线与通道拥塞原图（点击放大）', 'original-evidence') +
     '</div></div>';
 
-  /* Page 15: Challenge 3 (2026 China High-End & Supply Chain) — Interactive 4-Stage Bottleneck Inspector */
+  /* Page 15: Challenge 3 (2026 China High-End & Supply Chain) — Linear Chip Lifecycle (01->02->03->04) */
   const supply = byPage(15);
   supply.en = '2026 CHALLENGE · SYSTEM-LEVEL BREAKTHROUGH';
+  supply.title = '国产高端 FPGA 落地，卡在从画图到装机的四道关';
   supply.short = '挑战三 · 中国高端化（2026）';
-  supply.subtitle = '点击下方四个产业链环节，逐一核对高端 FPGA 从流片验证走向规模应用必须跨越的工程门槛。';
-  supply.citation = '2026 年挑战案例：复旦微电 2026 年半年报第 15–16 页原文已离线内嵌；统一来源见第 20 页。';
+  supply.subtitle = '5G 基站、医院 CT 和高铁控制都离不开高端芯片。对照复旦微电 2026 年半年报，四道关一环扣一环。';
+  supply.citation = '2026 年挑战案例：复旦微电 2026 年半年报第 22–23 页风险因素原文已离线内嵌；统一来源见第 20 页。';
   supply.body = '<div class="supply-top-grid">' +
-    '<section class="evidence-update domestic-update-card"><span>复旦微电 · 2026 年半年度报告（第 15–16 页）</span>' +
-    '<h2>两款 RFSoC 完成流片与可靠性验证</h2>' +
-    '<p>68DR、52DR 已完成流片、测试与可靠性验证，后续推进通信客户导入；同步推出 Fathom L4 Agent 平台降低工具门槛。</p></section>' +
-    paper(28, '2026 半年报原文截屏 · 点击放大', 'compact original-evidence') +
+    '<section class="evidence-update domestic-update-card"><span>复旦微电 · 2026 年半年度报告（第 22–23 页 · 风险因素）</span>' +
+    '<h2>一家龙头厂半年报里的两笔硬账</h2>' +
+    '<p>上半年研发花了 5.89 亿元（占营收 26.45%）；为防外部断供、切换供应链，账上压了 25.36 亿元保供存货，产线适配周期也被拉长。</p></section>' +
+    paper(42, '2026 半年报风险因素原文 · 点击放大', 'compact original-evidence') +
     '</div>' +
     '<div class="risk-chain interactive-chain" role="group" aria-label="点击查看各环节工程门槛">' +
-    '<button type="button" class="risk-node active" data-p15-stage="design" aria-pressed="true"><span>01 · DESIGN</span><h3>架构与高速 IP</h3><p>高速 SerDes、时钟网络与大容量片上存储的可靠集成</p></button>' +
-    '<button type="button" class="risk-node" data-p15-stage="fab" aria-pressed="false"><span>02 · MANUFACTURING</span><h3>制造与先进封装</h3><p>先进节点获取、良率爬坡、高带宽互连与可靠性测试</p></button>' +
-    '<button type="button" class="risk-node" data-p15-stage="eda" aria-pressed="false"><span>03 · SOFTWARE</span><h3>EDA 与 IP 生态</h3><p>超大规模设计时序收敛、可迁移 IP 库与工具稳定性</p></button>' +
-    '<button type="button" class="risk-node" data-p15-stage="app" aria-pressed="false"><span>04 · APPLICATION</span><h3>场景与工程反馈</h3><p>真实通信/算力负载长期验证，形成客户侧闭环迭代</p></button>' +
+    '<button type="button" class="risk-node active" data-p15-stage="design" aria-pressed="true"><span>01 · DESIGN</span><h3>画图纸：高速接口</h3><p>28G/56G 接口一秒切几百亿次，信号跑快了容易变糊出错</p></button>' +
+    '<button type="button" class="risk-node" data-p15-stage="fab" aria-pressed="false"><span>02 · MANUFACTURING</span><h3>去流片：制造与封装</h3><p>外部限制迫使换产线，工艺封装适配慢，还得囤货防断供</p></button>' +
+    '<button type="button" class="risk-node" data-p15-stage="eda" aria-pressed="false"><span>03 · SOFTWARE</span><h3>配软件：EDA 与 IP 库</h3><p>千万门芯片配国产编译软件，布通率和模块库要长年烧钱磨</p></button>' +
+    '<button type="button" class="risk-node" data-p15-stage="app" aria-pressed="false"><span>04 · APPLICATION</span><h3>装设备：客户换芯难</h3><p>基站和医院设备换芯片要改代码、重做多年测试，客户不敢轻易换</p></button>' +
     '</div>' +
-    '<div class="stage-gate-bar" id="p15-gate-bar"><span class="gate-badge" id="p15-gate-tag">关键验收 · 架构与高速 IP</span>' +
-    '<p id="p15-gate-text">重点核对：可用逻辑/BSRAM 密度、28G/56G 高速收发器眼图稳定性，以及硬核 IP 在满载下的温升与时序。</p></div>';
+    '<div class="stage-gate-bar" id="p15-gate-bar"><span class="gate-badge" id="p15-gate-tag">第 1 关 · 设计</span>' +
+    '<p id="p15-gate-text">高速接口每秒在 0 和 1 之间切换几百亿次，电路稍有干扰信号就会发糊（眼图张不开），传输直接出错。</p></div>';
 
   /* Page 16: Trend 1 (2026 Heterogeneous Platforms & NoC) — Interactive Multi-Engine + 4-Port NoC Crossbar */
   const adaptive = byPage(16);
@@ -602,10 +603,10 @@
   const packaging = byPage(17);
   packaging.en = '2025–2026 OUTLOOK · CHIPLETS & EFPGA';
   packaging.short = '展望二 · 芯粒与 eFPGA（2025–2026）';
-  packaging.subtitle = '切换 UCIe 规范代际观察同封装跨裸片速率演进，右侧对照 HeiChips 2025 真实流片版图。';
+  packaging.subtitle = '左边以 FPGA 为主角拆小向外“拼”专用芯粒（Chiplet + UCIe），右边以专用芯片为主角向里“嵌”迷你 FPGA（eFPGA）。';
   packaging.citation = '2025–2026 年趋势案例：UCIe 3.0 规范、AMD Versal RF 公告与 HeiChips 版图均已离线内嵌；链接见第 20 页。';
   packaging.body = '<div class="two-column"><div class="packaging-left"><div class="packaging ucie-interactive">' +
-    '<div class="ucie-top-bar"><div class="pack-diagram-label">两颗裸片 · 同封装互连<br><span class="muted" id="p17-ucie-sub">AMD 2026 Versal RF 公告采用 UCIe 1.1</span></div>' +
+    '<div class="ucie-top-bar"><div class="pack-diagram-label">芯粒拼装 · 统一接口 UCIe<br><span class="muted" id="p17-ucie-sub">UCIe 1.1 · 首批商用落地（AMD 2026 Versal RF）</span></div>' +
     '<div class="mini-pills" role="group" aria-label="切换 UCIe 规范代际">' +
     '<button type="button" data-p17-ucie="1.1" aria-pressed="true">UCIe 1.1</button>' +
     '<button type="button" data-p17-ucie="2.0" aria-pressed="false">UCIe 2.0</button>' +
@@ -613,13 +614,13 @@
     '<div class="interposer chiplet-row ucie-speed-1" id="p17-chiplet-row"><span>Versal RF<br>可编程逻辑</span>' +
     '<div class="ucie-bridge"><b id="p17-ucie-rate">16–32 GT/s</b><div class="ucie-lanes"><i></i><i></i><i></i></div></div>' +
     '<span>同封装<br>专用芯粒</span></div>' +
-    '<p class="pack-label" id="p17-ucie-note">2026.08 AMD 公布部分 Versal RF 支持 UCIe 1.1，连接同封装专用加速器芯粒。</p></div>' +
+    '<p class="pack-label" id="p17-ucie-note">统一芯片内部互连标准（同时规定触点规格与通信语言）：FPGA 可在同封装内直接拼装专用芯粒，省钱且好扩展。</p></div>' +
     '<div class="shot-strip two">' +
     paper(38, 'UCIe 3.0 官方规范截屏', 'compact original-evidence') +
     paper(31, 'AMD Versal RF UCIe 公告', 'compact original-evidence') +
     '</div></div>' +
     '<div class="energy-steps trend-efpga-col"><section><h3>2025 · 嵌入式可编程逻辑（eFPGA）</h3>' +
-    '<p>HeiChips 2025 流片项目在 IHP 130nm 芯片中央集成 FABulous eFPGA（288 LUT4 + 4 KiB SRAM），用 Yosys/nextpnr 配置用户模块互连。</p></section>' +
+    '<p>在省电的固定专用芯片正中央嵌一小块迷你 FPGA（HeiChips 2025 实片含 288 LUT4 + 4 KB 存储），出厂后仍可局部改电路。</p></section>' +
     paper(39, 'HeiChips 2025 · FABulous eFPGA 实际流片版图（点击放大）', 'original-evidence') + '</div></div>';
 
   /* Page 18: Trend 3 (2025-2026 Open Tools & Multi-Node Cluster) — Playable VTR 9 Flow Runner + Bottleneck Matrix */
@@ -663,7 +664,7 @@
   byPage(19).dark = false;
   byPage(19).title = '集成电路奠定产业基础，FPGA 扩展硬件适应能力';
   byPage(19).short = '结论与适用条件';
-  byPage(19).citation = '全篇离线截屏共 40 幅，完整参考文献与大陆可访问链接汇总于第 20 页。';
+  byPage(19).citation = '全篇离线截屏共 42 幅，完整参考文献与大陆可访问链接汇总于第 20 页。';
   byPage(19).subtitle = '从芯片到产业的价值，要经过器件能力、系统实现和应用验证三个环节（点击条件胶囊联动对应支柱）。';
   byPage(19).body = '<div class="foundation-summary">' + [
     ['01 · 器件基础', '在芯片上集成逻辑、存储与互连', '从 1959 年单片集成到 2026 年芯粒与 RFSoC，工艺与互连决定规模上限。', 3, '回看发展历程', '支撑条件 ① · 工艺演进叠加出厂后重配，延长硬件生命周期'],
@@ -687,8 +688,8 @@
   bibliography.en = 'UNIFIED SOURCES & MAINLAND-ACCESSIBLE LINKS';
   bibliography.title = '参考文献与统一来源汇总';
   bibliography.short = '统一来源与大陆可访问链接';
-  bibliography.subtitle = '正文均已离线内嵌关键内容截屏（40 幅）；以下统一列出中国大陆可访问链接与离线原文入口。';
-  bibliography.citation = '共收录 52 条文献与披露来源、40 幅离线截屏图证；点击右下按钮可按关键词检索全部条目。';
+  bibliography.subtitle = '正文均已离线内嵌关键内容截屏（42 幅）；以下统一列出中国大陆可访问链接与离线原文入口。';
+  bibliography.citation = '共收录 52 条文献与披露来源、42 幅离线截屏图证；点击右下按钮可按关键词检索全部条目。';
 
   const refsById = new Map(window.DECK_DATA.references.map(r => [r.id, r]));
   function unifiedLinkRow(id, label) {
@@ -737,8 +738,8 @@
       '<section class="unified-group"><h2>' + group + '</h2><ul>' +
       items.map(([id, label]) => unifiedLinkRow(id, label)).join('') + '</ul></section>'
     ).join('') + '</div>' +
-    '<div class="unified-footer-bar"><p>全篇 <b>40 幅</b>离线截屏已直接嵌入对应正文页，国内教室断网零 VPN 即可完整演示。</p>' +
-    '<div class="unified-actions"><button type="button" class="primary-button" data-action="library">检索全部 52 条文献与 40 幅图证 ↗</button></div></div></div>';
+    '<div class="unified-footer-bar"><p>全篇 <b>42 幅</b>离线截屏已直接嵌入对应正文页，国内教室断网零 VPN 即可完整演示。</p>' +
+    '<div class="unified-actions"><button type="button" class="primary-button" data-action="library">检索全部 52 条文献与 42 幅图证 ↗</button></div></div></div>';
 
   for (const slide of slides) {
     slide.body = slide.body.replace(/assets\/figures\/f0([1-6])\.png" alt="[^"]*"/g,
@@ -873,34 +874,37 @@
   };
   const p13Scopes = {
     chip: {
-      head: '仅 FPGA 推理阶段', fpgaW: 100, hostW: 0,
-      a: '8.536 W', ad: 'Vivado 估算的片上功耗',
-      b: '200 MHz', bd: 'FPGA 卷积流水线工作主频',
-      note: '仅统计 FPGA 片上卷积与 Vivado 功耗估算，未计入主机 CPU 后处理与片外 DDR 搬运功耗。',
+      head: 'FPGA 卷积 24.617 ms', fpgaW: 100, hostW: 0,
+      fpgaLbl: 'FPGA 片上卷积 · 24.617 ms', hostLbl: '',
+      a: '24.617 ms', ad: 'FPGA 片上卷积耗时（200 MHz）',
+      b: '8.536 W', bd: 'Vivado 估算单芯片功耗（不含外存）',
+      note: 'FPGA 擅长规整并行卷积，但片上资源不擅长复杂分支筛选，且单芯片估算不含板卡外存与主机功耗。',
     },
     e2e: {
-      head: '36.686 ms (27.2 FPS)', fpgaW: 68, hostW: 32,
-      a: '27.2 FPS', ad: '端到端单帧折算（含主机后处理）',
-      b: '8.536 W', bd: 'Vivado 估算的片上功耗',
-      note: '两项指标边界不同：27.2 FPS 含主机耗时，8.536 W 仅估算 FPGA 片上，不含主机与板卡外存功耗。',
+      head: '36.686 ms (27.2 FPS)', fpgaW: 67.1, hostW: 32.9,
+      fpgaLbl: 'FPGA 卷积 · 67.1%', hostLbl: '主机 NMS · 32.9%',
+      a: '32.9%', ad: '主机 NMS 后处理占比（12.069 ms）',
+      b: '27.2 FPS', bd: '端到端速率（受主机协同拖累）',
+      note: '复杂后处理被迫外包给主机 CPU，数据跨板传输与软件筛选吃掉近三分之一帧时间，拖慢整机吞吐。',
     },
     full: {
-      head: '整机能效审计口径', fpgaW: 48, hostW: 52,
-      a: '片外访存', ad: '权重反复搬运拉高整机能耗',
-      b: '整机口径', bd: '须并计主机 + 板卡 + DDR 实测',
-      note: '横向对比 FPGA 与 GPU/ASIC 能效时，必须统一把主机后处理、PCIe 传输与外存实测功率算在同一边界内。',
+      head: '片外 DDR 搬运与整机能耗', fpgaW: 45, hostW: 55,
+      fpgaLbl: 'FPGA 单芯片估算 8.536 W', hostLbl: '片外 DDR + 主机与板卡开销',
+      a: '片外访存墙', ad: '片上缓存有限，大权重反复读写 DDR',
+      b: '整机功耗墙', bd: '主机 + 板卡 + DDR 叠算远超 8.536 W',
+      note: '片外数据搬运能耗远高于计算本身；工程落地须按主机、板卡与外存整机实测功耗评估能效。',
     },
   };
   const p15Stages = {
-    design: { tag: '关键验收 · 架构与高速 IP', text: '重点核对：可用逻辑/BSRAM 密度、28G/56G 高速收发器眼图稳定性，以及硬核 IP 在满载下的温升与时序。' },
-    fab: { tag: '关键验收 · 制造与先进封装', text: '重点核对：1xnm 及先进节点流片通道、大芯片良率爬坡、HBM/2.5D 封装测试与高可靠车规/通信认证。' },
-    eda: { tag: '关键验收 · EDA 与 IP 生态', text: '重点核对：超大规模工程布局布线收敛率与编译耗时，以及跨代器件可迁移的 IP 核与 Agent 辅助工具成熟度。' },
-    app: { tag: '关键验收 · 场景与工程反馈', text: '重点核对：68DR/52DR 等器件导入通信客户真实板卡后的长期稳定性，形成“量产 → 反馈 → 迭代”正循环。' },
+    design: { tag: '第 1 关 · 设计', text: '高速接口每秒在 0 和 1 之间切换几百亿次，电路稍有干扰信号就会发糊（眼图张不开），传输直接出错。' },
+    fab: { tag: '第 2 关 · 制造与封装', text: '先进工艺和 HBM 封装受外部限制影响，换一次代工产线就得重新磨合良率；复旦微电半年报里 25.36 亿元存货，很大一部分就是为了防断供。' },
+    eda: { tag: '第 3 关 · 配套软件', text: '硬件造出来还要靠软件把电路写进去。硬件设计和千万门级 EDA 两头都在烧钱，复旦微电上半年研发就花掉 5.89 亿元，占了营收四分之一强。' },
+    app: { tag: '第 4 关 · 装机落地', text: '通信和医疗设备一用就是十年，换一颗底层 FPGA 得重写大批代码、重跑整机认证；但芯片不进真实设备长跑，又很难把隐性毛病磨掉。' },
   };
   const p17Ucie = {
-    '1.1': { cls: 'ucie-speed-1', rate: '16–32 GT/s', sub: 'AMD 2026 Versal RF 公告采用 UCIe 1.1', note: '2026.08 AMD 公布部分 Versal RF 支持 UCIe 1.1，连接同封装专用加速器芯粒。' },
-    '2.0': { cls: 'ucie-speed-2', rate: '32 GT/s · 3D', sub: 'UCIe 2.0 增加 3D 封装与系统可测性', note: 'UCIe 2.0 完善 2.5D/3D 堆叠互连与全生命周期可测试管理框架（DFx）。' },
-    '3.0': { cls: 'ucie-speed-3', rate: '48 / 64 GT/s', sub: 'UCIe 3.0 规范（2025.08）带宽翻倍', note: '2025.08 UCIe 3.0 规范发布，新增 48 与 64 GT/s 数据率，较 2.0 带宽翻倍。' },
+    '1.1': { cls: 'ucie-speed-1', rate: '16–32 GT/s', sub: 'UCIe 1.1 · 首批商用落地（AMD 2026 Versal RF）', note: '统一芯片内部互连标准（同时规定触点规格与通信语言）：FPGA 可在同封装内直接拼装专用芯粒，省钱且好扩展。' },
+    '2.0': { cls: 'ucie-speed-2', rate: '32 GT/s · 3D', sub: 'UCIe 2.0 · 从平面拼接迈向 3D 立体堆叠', note: '支持 2.5D/3D 立体堆叠与全周期可测试框架，把多颗小芯片塞得更密、连线更短更省电。' },
+    '3.0': { cls: 'ucie-speed-3', rate: '48 / 64 GT/s', sub: 'UCIe 3.0（2025.08）· 单通道带宽翻倍至 64 GT/s', note: '2025 年新规范将速率推到 48/64 GT/s（较 2.0 翻倍），让分开造的小芯片跑起来更接近一整颗大芯片。' },
   };
   const vtrStepDescs = [
     '阶段 1/4 · 读入 Verilog / SystemVerilog RTL 设计与自定义架构 XML。',
@@ -1109,9 +1113,13 @@
         document.querySelectorAll('[data-p13-scope]').forEach(b => b.setAttribute('aria-pressed', String(b === button)));
         const bar = document.getElementById('p13-seg-bar');
         if (bar) {
-          bar.querySelector('.seg-fpga').style.width = sc.fpgaW + '%';
-          bar.querySelector('.seg-host').style.width = sc.hostW + '%';
-          bar.querySelector('.seg-host').style.display = sc.hostW ? '' : 'none';
+          const segFpga = bar.querySelector('.seg-fpga');
+          const segHost = bar.querySelector('.seg-host');
+          segFpga.style.width = sc.fpgaW + '%';
+          segFpga.textContent = sc.fpgaLbl || '';
+          segHost.style.width = sc.hostW + '%';
+          segHost.textContent = sc.hostLbl || '';
+          segHost.style.display = sc.hostW ? '' : 'none';
         }
         document.getElementById('p13-headline').textContent = sc.head;
         document.getElementById('p13-kpi-a').textContent = sc.a;

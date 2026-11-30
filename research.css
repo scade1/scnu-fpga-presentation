@@ -141,11 +141,11 @@
 }
 .lab-readout { padding-top: 19px; }
 
-[data-slide="7"] .lut-demo { flex: none; padding: 18px 21px; min-height: 236px; }
-[data-slide="7"] .lut-controls { margin: 10px 0; }
-[data-slide="7"] .lut-formula { margin: 10px 0 0; font-size: 15px; }
-[data-slide="7"] .bit-button { width: 42px; height: 41px; font-size: 21px; }
-[data-slide="7"] .logic-choices { top: 15px; }
+[data-slide="6"] .lut-demo { flex: none; padding: 18px 21px; min-height: 236px; }
+[data-slide="6"] .lut-controls { margin: 10px 0; }
+[data-slide="6"] .lut-formula { margin: 10px 0 0; font-size: 15px; }
+[data-slide="6"] .bit-button { width: 42px; height: 41px; font-size: 21px; }
+[data-slide="6"] .logic-choices { top: 15px; }
 .lut-demo .eyebrow { color: #a5d9e8; }
 .architecture-figure { grid-template-rows: minmax(0, 1fr) auto; gap: 14px; }
 .architecture-figure .evidence-link { justify-self: end; }
