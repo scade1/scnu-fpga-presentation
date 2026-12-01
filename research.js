@@ -660,28 +660,28 @@
     '<p>按任务依赖自动调度多卡并硬件直传（绿线 IMP 去掉橘线 OMPIF 全局干等），解大型方程组的 Cholesky 分解在 32 节点提速 1.85×。</p></div>' +
     paper(25, 'OmpSs@FPGA 原图 11(e) · 32 节点扩展性', 'compact original-evidence') + '</section></div>';
 
-  /* Page 19: Conclusion — Bidirectional 3-Condition Interactive Verdict & Pillar Highlighter */
+  /* Page 19: Conclusion — Bidirectional 5-Chapter Summary & Plain Verdict Highlighter */
   byPage(19).dark = false;
-  byPage(19).title = '集成电路奠定产业基础，FPGA 扩展硬件适应能力';
-  byPage(19).short = '结论与适用条件';
+  byPage(19).title = '回到开篇：集成电路打底，FPGA 怎么发挥价值？';
+  byPage(19).short = '五章回顾与结论';
   byPage(19).citation = '全篇离线截屏共 42 幅，完整参考文献与大陆可访问链接汇总于第 20 页。';
-  byPage(19).subtitle = '从芯片到产业的价值，要经过器件能力、系统实现和应用验证三个环节（点击条件胶囊联动对应支柱）。';
+  byPage(19).subtitle = '把前面五章收成三句话：讲清它的代价、实测收益，以及破解瓶颈的演进方向。';
   byPage(19).body = '<div class="foundation-summary">' + [
-    ['01 · 器件基础', '在芯片上集成逻辑、存储与互连', '从 1959 年单片集成到 2026 年芯粒与 RFSoC，工艺与互连决定规模上限。', 3, '回看发展历程', '支撑条件 ① · 工艺演进叠加出厂后重配，延长硬件生命周期'],
-    ['02 · 系统实现', '通过 FPGA 重配逻辑与数据通路', '可配置性带来面积、时延、动态功耗及工具开销，须按实测权衡。', 8, '回看资源与时序对比', '支撑条件 ② · 并行流式结构 + 专用硬核，换取定制通路收益'],
-    ['03 · 产业价值', '按实际负载检验系统收益', '2026 年 FENIX 交换机推理与 OmpSs@FPGA 集群实测，把分工落实到系统指标。', 12, '回看系统实测', '支撑条件 ③ · 以吞吐、尾延迟与能效实测证实投入产出比'],
+    ['01 · 历程与机制（第 1–2 章）', '用面积和功耗，换出厂后改电路', '从单片集成到当代 LUT 与硬核，FPGA 靠配置位改逻辑与连线，灵活的代价是更高面积、时延和功耗。', 8, '回看代价实测', '对应 ① · 协议和算法还在变时，灵活才值得花这笔硬件开销'],
+    ['02 · 产业与实测（第 3 章）', '只在低延迟并发场景里最值钱', '补齐 CPU 变慢、GPU 等攒批、ASIC 改不动的空档；2026 年网络推理 2.3 µs、32 节点集群提速 1.85×。', 12, '回看系统实测', '对应 ② · 流式并发跑出硬收益，能盖过额外硬件与开发成本'],
+    ['03 · 挑战与演进（第 4–5 章）', '靠异构、芯粒与开放工具解瓶颈', '面对访存功耗、布线收敛与高端替代门槛，行业正借片上 NoC、Chiplet/UCIe 和开源工具降成本与门槛。', 16, '回看演进方向', '对应 ③ · 从单颗可编程逻辑，走向异构拼装与开放工具协同'],
   ].map(([layer, claim, detail, page, label, proof], i) =>
     '<div class="summary-layer' + (i === 0 ? ' pillar-active' : '') + '" data-p19-pillar="' + i + '" style="--step:' + i + '">' +
     '<span>' + layer + '</span><h2>' + claim + '</h2><p>' + detail + '</p>' +
     '<div class="pillar-proof">' + proof + '</div>' +
     '<button class="evidence-link" data-page="' + page + '">' + label + ' ↗</button></div>'
   ).join('') + '</div>' +
-  '<div class="foundation-verdict" id="p19-verdict"><span class="verdict-tag">核心结论</span>' +
+  '<div class="foundation-verdict" id="p19-verdict"><span class="verdict-tag">一句话总结</span>' +
   '<div class="verdict-clauses" role="group" aria-label="点击条件联动对应结论支柱">' +
-  '<span>当</span><button type="button" class="verdict-pill" data-p19-cond="0" aria-pressed="true">① 需求会变</button>' +
-  '<span>、</span><button type="button" class="verdict-pill" data-p19-cond="1" aria-pressed="false">② 数据流可并行</button>' +
-  '<span>，且</span><button type="button" class="verdict-pill" data-p19-cond="2" aria-pressed="false">③ 系统收益覆盖实现开销</button>' +
-  '<span>时，可配置硬件就有产业价值。</span></div></div>';
+  '<span>集成电路打底；FPGA </span><button type="button" class="verdict-pill" data-p19-cond="0" aria-pressed="true">① 拿开销换灵活</button>' +
+  '<span>，</span><button type="button" class="verdict-pill" data-p19-cond="1" aria-pressed="false">② 专攻低延迟并行</button>' +
+  '<span>，正靠</span><button type="button" class="verdict-pill" data-p19-cond="2" aria-pressed="false">③ 异构、芯粒与开放工具</button>' +
+  '<span>拓宽边界。</span></div></div>';
 
   /* Page 20: Unified Reference & Mainland-Accessible Link Hub */
   const bibliography = byPage(20);
