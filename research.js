@@ -657,7 +657,7 @@
     panel('从瓶颈回到技术路线', 'future', [['hetero','异构'],['chiplet','芯粒'],['open','EDA']], futureMarkup('hetero'), 'future-lab') +
     '</div><section class="evidence-update tools-case has-shot">' +
     '<div><span>ACM TRETS · 2026</span><h2>OmpSs@FPGA · 多节点集群编程</h2>' +
-    '<p>开源框架统一管理多类 FPGA/HBM 板卡与节点间通信，32 节点 Cholesky 分解相对 OMPIF 提速 1.85×。</p></div>' +
+    '<p>按任务依赖自动调度多卡并硬件直传（绿线 IMP 去掉橘线 OMPIF 全局干等），解大型方程组的 Cholesky 分解在 32 节点提速 1.85×。</p></div>' +
     paper(25, 'OmpSs@FPGA 原图 11(e) · 32 节点扩展性', 'compact original-evidence') + '</section></div>';
 
   /* Page 19: Conclusion — Bidirectional 3-Condition Interactive Verdict & Pillar Highlighter */
